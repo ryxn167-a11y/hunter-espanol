@@ -1,0 +1,2580 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0B1014" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="apple-mobile-web-app-title" content="Hunter ES" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <title>HUNTER × ESPAÑOL // Rapid Travel Spanish Ops</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+TC:wght@500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0B1014;
+      --bg-panel: #121A21;
+      --bg-card: #18232C;
+      --hunter-emerald: #0E5A3F;
+      --hunter-emerald-bright: #168F5E;
+      --hunter-crimson: #E0243C;
+      --hunter-gold: #F5C518;
+      --godspeed-cyan: #00E5FF;
+      --manga-white: #F4F7F6;
+      --text-muted: #94A3B8;
+      --ink: #070A0D;
+      --font-display: 'Chakra Petch', 'Noto Sans TC', sans-serif;
+      --font-body: 'Space Grotesk', 'Noto Sans TC', sans-serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0 0 calc(84px + var(--safe-bottom)) 0;
+      background-color: var(--bg-obsidian);
+      color: var(--manga-white);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(22, 143, 94, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 88% 16%, rgba(0, 229, 255, 0.1) 0%, transparent 38%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+    }
+
+    .display-font { font-family: var(--font-display); letter-spacing: 0.04em; }
+    .hidden { display: none !important; }
+    body.zetsu-active .phonetic-hint { display: none !important; }
+
+    /* Hunter License / Tactical Manga Panels */
+    .hxh-panel {
+      background: linear-gradient(180deg, #162029 0%, #10171E 100%);
+      border: 2px solid rgba(22, 143, 94, 0.7);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(0, 229, 255, 0.12);
+      border-radius: 10px;
+      position: relative;
+    }
+    .hxh-panel::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--hunter-crimson), var(--hunter-gold), var(--godspeed-cyan));
+      border-radius: 8px 8px 0 0;
+    }
+
+    .manga-card {
+      background: var(--manga-white);
+      color: var(--ink);
+      border: 2.5px solid #0B1014;
+      box-shadow: 4px 4px 0 var(--hunter-emerald);
+      border-radius: 10px;
+      position: relative;
+    }
+
+    /* Buttons */
+    .hxh-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      border-radius: 8px;
+      padding: 9px 14px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      font-size: 0.86rem;
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
+      user-select: none;
+    }
+    .hxh-btn:active { transform: translateY(2px) scale(0.98); }
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--hunter-emerald-bright), var(--hunter-emerald));
+      color: #FFF;
+      border-color: rgba(0, 229, 255, 0.35);
+      box-shadow: 0 0 12px rgba(22, 143, 94, 0.35);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #FFD84D, var(--hunter-gold));
+      color: var(--ink);
+      border-color: #FFF3C4;
+      box-shadow: 0 0 12px rgba(245, 197, 24, 0.3);
+    }
+    .btn-crimson {
+      background: linear-gradient(135deg, #F43F5E, var(--hunter-crimson));
+      color: #FFF;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .btn-cyan {
+      background: linear-gradient(135deg, #38F2FF, var(--godspeed-cyan));
+      color: var(--ink);
+      border-color: #CCFBF1;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.4);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--manga-white);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+    .btn-white {
+      background: var(--manga-white);
+      color: var(--ink);
+      border-color: #1E293B;
+    }
+
+    .mini-btn {
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 2px solid #0B1014;
+      cursor: pointer;
+      background: #FFF;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mini-btn:active { transform: scale(0.95); }
+    .mini-btn.play { background: var(--godspeed-cyan); }
+    .mini-btn.slow { background: var(--hunter-gold); }
+    .mini-btn.shadow { background: var(--hunter-crimson); color: #FFF; }
+    .mini-btn.done.active { background: var(--hunter-emerald-bright); color: #FFF; }
+
+    /* Header */
+    .app-header {
+      padding: calc(10px + var(--safe-top)) 14px 10px;
+      background: linear-gradient(180deg, #070A0D 0%, #101820 100%);
+      border-bottom: 2px solid var(--hunter-emerald-bright);
+    }
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .hunter-emblem {
+      width: 42px; height: 42px;
+      border-radius: 8px;
+      background: #0B1014;
+      border: 2px solid var(--hunter-gold);
+      box-shadow: 0 0 12px rgba(245, 197, 24, 0.25);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 1.08rem; font-weight: 700; color: var(--manga-white); line-height: 1.1; }
+    .brand-title span { color: var(--hunter-crimson); }
+    .brand-sub { font-size: 0.72rem; color: var(--godspeed-cyan); font-weight: 600; margin-top: 2px; }
+
+    .header-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .stat-pill {
+      background: #0B1014;
+      border: 1.5px solid var(--hunter-gold);
+      color: var(--hunter-gold);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .stat-pill.cyan { color: var(--godspeed-cyan); border-color: var(--godspeed-cyan); }
+    .save-pill {
+      background: rgba(22, 143, 94, 0.22);
+      border: 1.5px solid var(--hunter-emerald-bright);
+      color: #6EE7B7;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Sticky Top Audio & Control Bar */
+    .audio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: rgba(11, 16, 20, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--hunter-gold);
+      padding: 8px 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    }
+    .audio-bar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ctrl-select, .ctrl-chip {
+      background: #18232C;
+      color: var(--manga-white);
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ctrl-chip.on {
+      background: var(--hunter-emerald-bright);
+      border-color: #6EE7B7;
+      color: #FFF;
+    }
+    .ctrl-chip.cyan-on {
+      background: var(--godspeed-cyan);
+      border-color: #FFF;
+      color: var(--ink);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
+    }
+    .ctrl-chip.crimson-on {
+      background: var(--hunter-crimson);
+      border-color: #FDA4AF;
+      color: #FFF;
+      box-shadow: 0 0 10px rgba(224, 36, 60, 0.45);
+    }
+    .ctrl-chip.gold-on {
+      background: var(--hunter-gold);
+      border-color: #FEF08A;
+      color: var(--ink);
+    }
+
+    .audio-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #070A0D;
+      border: 1.5px solid var(--godspeed-cyan);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--godspeed-cyan);
+      margin-left: auto;
+    }
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
+    .eq-bars span { width: 2.5px; height: 4px; background: var(--hunter-gold); border-radius: 1px; }
+    .eq-bars.playing span:nth-child(1) { animation: eq 0.4s infinite alternate; }
+    .eq-bars.playing span:nth-child(2) { animation: eq 0.32s 0.08s infinite alternate; }
+    .eq-bars.playing span:nth-child(3) { animation: eq 0.46s 0.16s infinite alternate; }
+    .eq-bars.playing span:nth-child(4) { animation: eq 0.36s 0.04s infinite alternate; }
+    @keyframes eq { from { height: 3px; background: var(--godspeed-cyan); } to { height: 12px; background: var(--hunter-crimson); } }
+
+    /* Navigation */
+    .desktop-nav {
+      max-width: 1140px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+      display: none;
+      gap: 8px;
+    }
+    .desktop-nav .nav-tab {
+      flex: 1;
+      background: #121A21;
+      color: #CBD5E1;
+      border: 2px solid rgba(22, 143, 94, 0.45);
+      border-radius: 8px;
+      padding: 10px 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .desktop-nav .nav-tab.active {
+      background: linear-gradient(135deg, var(--hunter-emerald-bright), var(--hunter-emerald));
+      color: #FFF;
+      border-color: var(--hunter-gold);
+      box-shadow: 0 0 14px rgba(22, 143, 94, 0.45);
+    }
+
+    .mobile-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(11, 16, 20, 0.98);
+      border-top: 2px solid var(--hunter-emerald-bright);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 50;
+      padding: 6px 4px calc(6px + var(--safe-bottom));
+      gap: 3px;
+    }
+    .mobile-nav .nav-tab {
+      background: transparent;
+      border: 1.5px solid transparent;
+      color: #94A3B8;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 5px 2px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .mobile-nav .nav-tab .tab-ico { font-size: 1.12rem; }
+    .mobile-nav .nav-tab.active {
+      background: rgba(22, 143, 94, 0.28);
+      color: var(--hunter-gold);
+      border-color: var(--hunter-gold);
+    }
+
+    @media (min-width: 768px) {
+      .desktop-nav { display: flex; }
+      .mobile-nav { display: none; }
+      body { padding-bottom: 36px; }
+    }
+
+    /* Main Layout */
+    .main-wrap { max-width: 1140px; margin: 14px auto; padding: 0 14px; }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-banner {
+      background: linear-gradient(135deg, #121A21 0%, #0E3B2B 100%);
+      border: 2px solid var(--hunter-gold);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-banner h2 { margin: 0; font-size: 1.15rem; color: var(--hunter-gold); }
+    .section-banner p { margin: 4px 0 0; font-size: 0.82rem; color: #CBD5E1; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Hunter License Card */
+    .license-card {
+      background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
+      color: var(--ink);
+      border: 3px solid var(--hunter-gold);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+    .license-stripe {
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 18px;
+      background: repeating-linear-gradient(180deg, var(--hunter-crimson) 0 24px, var(--hunter-emerald) 24px 48px, var(--hunter-gold) 48px 72px);
+    }
+    .license-barcode {
+      height: 18px;
+      width: 130px;
+      background: repeating-linear-gradient(90deg, #0B1014 0 3px, transparent 3px 5px, #0B1014 5px 6px, transparent 6px 9px);
+      opacity: 0.8;
+    }
+
+    /* Nen Radar Bars & Protocols */
+    .stat-bars { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .stat-bar-item {
+      background: rgba(11, 16, 20, 0.78);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .stat-bar-head { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; margin-bottom: 5px; }
+    .bar-track { height: 7px; background: #070A0D; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--hunter-emerald-bright), var(--godspeed-cyan)); transition: width 0.35s ease; }
+
+    .protocol-item {
+      background: rgba(244, 247, 246, 0.05);
+      border-left: 3px solid var(--hunter-crimson);
+      border-radius: 0 8px 8px 0;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+    }
+    .protocol-item h4 { margin: 0 0 3px; font-size: 0.88rem; color: var(--hunter-gold); }
+    .protocol-item p { margin: 0; font-size: 0.8rem; color: #CBD5E1; line-height: 1.45; }
+
+    /* Phrasebook & Slot Engine */
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .cat-pill {
+      background: #121A21;
+      color: #CBD5E1;
+      border: 1.5px solid rgba(22, 143, 94, 0.5);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-pill.active {
+      background: var(--hunter-gold);
+      color: var(--ink);
+      border-color: #FFF;
+    }
+
+    .phrase-card {
+      background: var(--manga-white);
+      color: var(--ink);
+      border: 2.5px solid #0B1014;
+      box-shadow: 4px 4px 0 var(--hunter-emerald);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .phrase-card.mastered { background: #ECFDF5; box-shadow: 4px 4px 0 var(--godspeed-cyan); border-color: var(--hunter-emerald-bright); }
+    .phrase-es { font-size: 1.25rem; font-weight: 700; color: #0B1014; line-height: 1.3; }
+    .phrase-phon { font-size: 0.8rem; font-weight: 700; color: var(--hunter-crimson); font-family: monospace; margin-top: 2px; }
+    .phrase-zh {
+      display: inline-block;
+      margin-top: 5px;
+      background: #FEF3C7;
+      border: 1.5px solid #0B1014;
+      color: #0B1014;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .micro-tip {
+      background: rgba(14, 90, 63, 0.09);
+      border-left: 3px solid var(--hunter-emerald);
+      padding: 6px 9px;
+      font-size: 0.79rem;
+      color: #1E293B;
+      border-radius: 0 6px 6px 0;
+      line-height: 1.4;
+    }
+    .phrase-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1.5px dashed rgba(11, 16, 20, 0.18); }
+    .shadow-cue {
+      display: none;
+      background: #0B1014;
+      color: var(--godspeed-cyan);
+      border: 1.5px solid var(--godspeed-cyan);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .shadow-cue.active { display: block; }
+
+    /* Alphabet & Sounds */
+    .subtab-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .alpha-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; }
+    .alpha-tile {
+      background: var(--manga-white);
+      color: var(--ink);
+      border: 2px solid #0B1014;
+      box-shadow: 3px 3px 0 var(--hunter-emerald);
+      border-radius: 8px;
+      padding: 9px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .alpha-tile:active { transform: scale(0.94); }
+    .alpha-tile.digraph { background: #FEF9C3; box-shadow: 3px 3px 0 var(--hunter-crimson); }
+    .alpha-char { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; line-height: 1.1; }
+    .alpha-name { font-size: 0.7rem; font-weight: 700; color: var(--hunter-crimson); margin-top: 2px; }
+
+    .rule-card {
+      background: #121A21;
+      border: 1.5px solid rgba(0, 229, 255, 0.4);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Scenarios & Stress Mode */
+    .stress-bar {
+      background: #1F080D;
+      border: 2px solid var(--hunter-crimson);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+    .stress-track { height: 10px; background: #3B0D16; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .stress-fill { height: 100%; background: linear-gradient(90deg, var(--godspeed-cyan), var(--hunter-gold), var(--hunter-crimson)); transition: width 0.1s linear; }
+
+    .choice-row { display: flex; gap: 8px; margin-bottom: 9px; align-items: stretch; }
+    .choice-btn {
+      flex: 1;
+      text-align: left;
+      background: var(--manga-white);
+      color: var(--ink);
+      border: 2.5px solid #0B1014;
+      box-shadow: 3px 3px 0 var(--hunter-emerald);
+      border-radius: 10px;
+      padding: 11px 13px;
+      cursor: pointer;
+    }
+    .choice-btn.correct { background: #D1FAE5; border-color: var(--hunter-emerald-bright); }
+    .choice-btn.wrong { background: #FEE2E2; border-color: var(--hunter-crimson); }
+
+    /* En Blind Listening */
+    .en-box {
+      background: #070A0D;
+      border: 2px solid var(--godspeed-cyan);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.2);
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .redacted {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 6px;
+      background: repeating-linear-gradient(45deg, #121A21, #121A21 8px, #0B1014 8px, #0B1014 16px);
+      border: 1.5px dashed var(--hunter-crimson);
+      color: #FDA4AF;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    /* Toast & Modals */
+    .toast-box {
+      position: fixed;
+      top: calc(118px + var(--safe-top));
+      right: 14px;
+      background: #070A0D;
+      color: var(--godspeed-cyan);
+      border: 2px solid var(--hunter-gold);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      z-index: 100;
+      display: none;
+      max-width: 310px;
+    }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 12, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 120;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-card {
+      background: #121A21;
+      color: var(--manga-white);
+      border: 2px solid var(--hunter-gold);
+      border-radius: 12px;
+      padding: 18px;
+      max-width: 460px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .code-area {
+      width: 100%;
+      min-height: 82px;
+      background: #070A0D;
+      color: var(--godspeed-cyan);
+      border: 1.5px solid var(--hunter-emerald-bright);
+      border-radius: 8px;
+      padding: 8px;
+      font-family: monospace;
+      font-size: 0.76rem;
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+  <audio id="es-tts-player" preload="none" referrerpolicy="no-referrer"></audio>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="hunter-emblem" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <polygon points="32,4 58,32 32,60 6,32" fill="#0E5A3F" stroke="#F5C518" stroke-width="3"/>
+            <line x1="20" y1="20" x2="44" y2="44" stroke="#E0243C" stroke-width="6" stroke-linecap="round"/>
+            <line x1="44" y1="20" x2="20" y2="44" stroke="#E0243C" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="5" fill="#F5C518"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title display-font">HUNTER <span>×</span> ESPAÑOL</div>
+          <div class="brand-sub">Rapid Travel Spanish Ops • CIA / Nen 口語速成</div>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="stat-pill" id="hdr-xp">XP: 0</span>
+        <span class="stat-pill cyan" id="hdr-streak">連擊: 0⚡</span>
+        <button class="save-pill" id="btn-open-backup" title="Local Save & Backup/Restore">💾 SAVED • BACKUP</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Top Audio & Control Bar -->
+  <div class="audio-bar">
+    <div class="audio-bar-inner">
+      <button class="hxh-btn btn-gold" id="btn-test-audio" style="padding:6px 11px; font-size:0.76rem;">🔊 測試發聲 (TEST)</button>
+      <button class="ctrl-chip gold-on" id="btn-region" title="Switch Spain ES vs Latin America MX">🇪🇸 ES</button>
+      <select id="sel-engine" class="ctrl-select" aria-label="Audio Engine">
+        <option value="auto">AUTO</option>
+        <option value="online">ONLINE</option>
+        <option value="webspeech">SYSTEM</option>
+      </select>
+      <select id="sel-speed" class="ctrl-select" aria-label="Speech Speed">
+        <option value="0.75">0.75x</option>
+        <option value="1.0" selected>1.0x</option>
+        <option value="1.2">1.2x</option>
+      </select>
+      <button class="ctrl-chip on" id="btn-sfx">SFX: ON</button>
+      <button class="ctrl-chip" id="btn-zetsu" title="Zetsu Mode: Hide phonetic guides">絕 ZETSU: OFF</button>
+      <div class="audio-status">
+        <div class="eq-bars" id="eq-bars"><span></span><span></span><span></span><span></span></div>
+        <span id="audio-status-txt">READY</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop Navigation -->
+  <nav class="desktop-nav" aria-label="Primary Navigation">
+    <button class="nav-tab active" data-tab="hq">🪪 獵人總部 HQ</button>
+    <button class="nav-tab" data-tab="phrases">💬 實戰語塊庫</button>
+    <button class="nav-tab" data-tab="sounds">🔤 發音圖鑑</button>
+    <button class="nav-tab" data-tab="scenarios">🎯 5大場面模擬</button>
+    <button class="nav-tab" data-tab="drills">⚡ 念能力特訓場</button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+
+    <!-- ==================== TAB 1: HQ (HUNTER LICENSE & NEN RADAR) ==================== -->
+    <section id="tab-hq" class="tab-section active">
+      <!-- Hunter License Card -->
+      <div class="license-card">
+        <div class="license-stripe" aria-hidden="true"></div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; padding-right:20px;">
+          <div>
+            <div class="display-font" style="font-size:0.75rem; font-weight:700; color:var(--hunter-emerald); letter-spacing:2px;">HUNTER ASSOCIATION // TRAVEL OPS LICENSE</div>
+            <div class="display-font" id="hq-hunter-rank" style="font-size:1.35rem; font-weight:700; color:var(--ink); margin-top:2px;">ROOKIE HUNTER</div>
+            <div style="font-size:0.82rem; font-weight:700; color:#334155; margin-top:4px;">
+              已掌握語塊：<span id="hq-mastered-count" style="color:var(--hunter-crimson);">0 / 32</span> • 場景通關：<span id="hq-clear-count" style="color:var(--hunter-emerald);">0 / 5</span>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+            <span id="hq-star-badge" style="background:var(--ink); color:var(--hunter-gold); padding:3px 10px; border-radius:6px; font-weight:700; font-size:0.82rem;">★ LICENSE ACTIVE</span>
+            <div class="license-barcode" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- 6-Axis Nen Hexagon Radar -->
+        <div class="hxh-panel" style="padding:16px; display:flex; flex-direction:column; align-items:center;">
+          <div style="width:100%; display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong class="display-font" style="color:var(--godspeed-cyan);">六大念能力雷達 (NEN RADAR)</strong>
+            <span id="hq-nen-avg" style="background:var(--hunter-emerald); color:#FFF; padding:2px 8px; border-radius:6px; font-size:0.76rem; font-weight:700;">AURA: 22%</span>
+          </div>
+          <svg viewBox="0 0 320 265" width="100%" style="max-width:305px;">
+            <defs>
+              <linearGradient id="nenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.68" />
+                <stop offset="100%" stop-color="#168F5E" stop-opacity="0.72" />
+              </linearGradient>
+            </defs>
+            <polygon points="160,32 246,82 246,182 160,232 74,182 74,82" fill="rgba(7,10,13,0.85)" stroke="#F5C518" stroke-width="2"/>
+            <polygon points="160,65 217,98 217,165 160,198 103,165 103,98" fill="none" stroke="rgba(0,229,255,0.28)" stroke-width="1" stroke-dasharray="4 3"/>
+            <polygon points="160,98 188,115 188,148 160,165 132,148 132,115" fill="none" stroke="rgba(0,229,255,0.28)" stroke-width="1" stroke-dasharray="4 3"/>
+            <line x1="160" y1="132" x2="160" y2="32" stroke="rgba(245,197,24,0.35)" stroke-width="1"/>
+            <line x1="160" y1="132" x2="246" y2="82" stroke="rgba(245,197,24,0.35)" stroke-width="1"/>
+            <line x1="160" y1="132" x2="246" y2="182" stroke="rgba(245,197,24,0.35)" stroke-width="1"/>
+            <line x1="160" y1="132" x2="160" y2="232" stroke="rgba(245,197,24,0.35)" stroke-width="1"/>
+            <line x1="160" y1="132" x2="74" y2="182" stroke="rgba(245,197,24,0.35)" stroke-width="1"/>
+            <line x1="160" y1="132" x2="74" y2="82" stroke="rgba(245,197,24,0.35)" stroke-width="1"/>
+            <polygon id="radar-poly" points="160,92 195,112 195,152 160,172 125,152 125,112" fill="url(#nenGrad)" stroke="#00E5FF" stroke-width="2.5"/>
+            <text x="160" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#F5C518">強化系 生存語塊</text>
+            <text x="254" y="78" text-anchor="start" font-size="11" font-weight="700" fill="#F4F7F6">放出系 跟讀語速</text>
+            <text x="254" y="192" text-anchor="start" font-size="11" font-weight="700" fill="#F4F7F6">變化系 句型替換</text>
+            <text x="160" y="252" text-anchor="middle" font-size="11" font-weight="700" fill="#F4F7F6">具現化 發音字母</text>
+            <text x="66" y="192" text-anchor="end" font-size="11" font-weight="700" fill="#F4F7F6">操作系 實戰場面</text>
+            <text x="66" y="78" text-anchor="end" font-size="11" font-weight="700" fill="#00E5FF">特質系 極限盲聽</text>
+          </svg>
+          <div class="stat-bars" id="hq-stat-bars"></div>
+        </div>
+
+        <!-- CIA / FBI 4-Protocol Briefing + Quick Launch -->
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="hxh-panel" style="padding:16px;">
+            <strong class="display-font" style="color:var(--hunter-gold); display:block; margin-bottom:10px;">CIA / FBI × 獵人速成四大協議</strong>
+            <div class="protocol-item">
+              <h4>1. 強化系 • 語塊模組化 (Modular Chunks)</h4>
+              <p>唔考 DELE、唔背枯燥動詞變位表！直接記住西班牙及拉美當地人最常用嘅現代短句，即講即通。</p>
+            </div>
+            <div class="protocol-item">
+              <h4>2. 放出系 • 3x 影子跟讀 (Shadowing Loop)</h4>
+              <p>每張語塊卡內建 3 次循環跟讀，同步訓練口腔節奏與連音，建立自然語氣。</p>
+            </div>
+            <div class="protocol-item">
+              <h4>3. 操作系 • 8秒獵人試驗高壓反應</h4>
+              <p>喺 5 大場面模擬開啟 8 秒限時高壓模式，迫出實戰條件反射，點餐問路唔再呆住。</p>
+            </div>
+            <div class="protocol-item" style="margin-bottom:0;">
+              <h4>4. 絕 (Zetsu) • 拼音提示脫敏</h4>
+              <p>一鍵開啟頂部「絕 ZETSU」隱藏發音提示，強迫大腦直連西文拼寫與真實語音。</p>
+            </div>
+          </div>
+
+          <div class="hxh-panel" style="padding:14px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <button class="hxh-btn btn-cyan" id="btn-go-drills">⚡ 進入念能力特訓場</button>
+            <button class="hxh-btn btn-emerald" id="btn-go-scenarios">🎯 5大場面模擬</button>
+            <button class="hxh-btn btn-ghost" id="btn-reset-open" style="margin-left:auto; font-size:0.76rem;">重置進度</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PHRASE DECK ==================== -->
+    <section id="tab-phrases" class="tab-section">
+      <div class="section-banner">
+        <div>
+          <h2 class="display-font">💬 實戰語塊庫 // 32+ 現代旅遊西文口語</h2>
+          <p>切換頂部 🇪🇸 ES / 🌎 LATAM 即時切換當地說法（如 ¡Vale! / ¡Dale!、¿Me pones? / ¿Me das?）與口音！</p>
+        </div>
+      </div>
+
+      <!-- CIA Slot-Substitution Engine (Transmutation) -->
+      <div class="hxh-panel" style="padding:14px; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+          <strong class="display-font" style="color:var(--godspeed-cyan);">⚡ 變化系句型替換引擎 (CIA Slot-Substitution)</strong>
+          <span style="font-size:0.76rem; color:#94A3B8;">點擊替換詞即時組合並發聲</span>
+        </div>
+        <div class="subtab-bar" id="slot-frames"></div>
+        <div class="subtab-bar" id="slot-chips"></div>
+        <div class="manga-card" style="padding:12px 14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <div id="slot-out-es" style="font-size:1.25rem; font-weight:700;"></div>
+            <div id="slot-out-phon" class="phonetic-hint" style="font-size:0.8rem; color:var(--hunter-crimson); font-family:monospace; font-weight:700;"></div>
+            <div id="slot-out-zh" style="font-size:0.88rem; font-weight:700; color:var(--hunter-emerald); margin-top:2px;"></div>
+          </div>
+          <button class="hxh-btn btn-cyan" id="slot-speak-btn">🔊 播放組合句</button>
+        </div>
+      </div>
+
+      <div class="cat-pills" id="phrase-cats"></div>
+      <div class="grid-2" id="phrases-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 3: SOUNDS, ALPHABET & 30s BLITZ ==================== -->
+    <section id="tab-sounds" class="tab-section">
+      <div class="section-banner">
+        <div>
+          <h2 class="display-font">🔤 發音圖鑑 // 27 字母・必考發音法則・神速 30 秒測試</h2>
+          <p>西文係高度「見字讀音」語言！掌握 27 字母＋關鍵發音規則，即刻讀得出所有餐牌同路牌。</p>
+        </div>
+      </div>
+
+      <div class="subtab-bar">
+        <button class="ctrl-chip gold-on sound-sub-btn" data-sub="alpha">🔤 27 字母＋雙字母</button>
+        <button class="ctrl-chip sound-sub-btn" data-sub="rules">⚡ 具現化發音法則</button>
+        <button class="hxh-btn btn-crimson" id="btn-open-blitz" style="margin-left:auto; padding:6px 12px; font-size:0.8rem;">⚡ 神速 30 秒極速聽音</button>
+      </div>
+
+      <!-- Tab A: Alphabet -->
+      <div id="sub-alpha">
+        <div class="manga-card" style="padding:12px 14px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span id="ad-char" class="display-font" style="font-size:1.5rem; font-weight:700; background:var(--ink); color:var(--hunter-gold); padding:2px 12px; border-radius:6px;">A</span>
+              <strong id="ad-name" style="font-size:1rem;">a (ah)</strong>
+            </div>
+            <div id="ad-word" style="font-size:0.86rem; margin-top:4px; font-weight:700; color:var(--hunter-emerald);">✈️ 旅遊實戰字：Agua (水)</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="mini-btn play" id="ad-play-letter">🔊 聽字母</button>
+            <button class="mini-btn slow" id="ad-play-word">🔊 聽單字</button>
+          </div>
+        </div>
+        <div class="alpha-grid" id="alpha-grid"></div>
+      </div>
+
+      <!-- Tab B: Tricky Pronunciation & Stress Rules -->
+      <div id="sub-rules" class="hidden">
+        <div class="grid-2" id="rules-grid"></div>
+      </div>
+
+      <!-- Tab C: 30-Second Godspeed Sound Blitz -->
+      <div id="blitz-panel" class="hxh-panel hidden" style="padding:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div>
+            <strong class="display-font" style="color:var(--godspeed-cyan); font-size:1.08rem;">⚡ 神速 30 秒極速聽音測試 (GODSPEED BLITZ)</strong>
+            <span id="blitz-best" style="margin-left:8px; background:rgba(0,229,255,0.18); border:1px solid var(--godspeed-cyan); color:var(--godspeed-cyan); padding:2px 8px; border-radius:6px; font-size:0.75rem; font-weight:700;">最高紀錄: 0</span>
+          </div>
+          <button class="hxh-btn btn-ghost" id="btn-close-blitz" style="padding:5px 10px; font-size:0.78rem;">✕ 返回發音圖鑑</button>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+          <span style="font-size:0.82rem; color:#CBD5E1;">聽西文發音，30秒內極速選出正確拼寫／意思！</span>
+          <button class="hxh-btn btn-cyan" id="blitz-start-btn" style="margin-left:auto;">啟動神速測試！</button>
+        </div>
+        <div id="blitz-arena" class="hidden" style="text-align:center;">
+          <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:10px;">
+            <span>⏱️ <span id="blitz-timer" style="color:var(--hunter-crimson); font-size:1.2rem;">30</span>s</span>
+            <span id="blitz-combo" style="color:var(--godspeed-cyan);">GODSPEED x0</span>
+            <span>🎯 <span id="blitz-score" style="color:var(--hunter-gold); font-size:1.2rem;">0</span></span>
+          </div>
+          <button class="hxh-btn btn-gold" id="blitz-replay-btn" style="font-size:1.05rem; margin-bottom:14px;">🔊 重播語音</button>
+          <div id="blitz-choices" class="grid-2" style="max-width:460px; margin:0 auto;"></div>
+        </div>
+        <div id="blitz-result" class="hidden" style="text-align:center; padding:14px; background:#070A0D; border:1.5px solid var(--godspeed-cyan); border-radius:10px;">
+          <h3 style="margin:0 0 6px; color:var(--godspeed-cyan);">⚡ 神速測試完成！</h3>
+          <p id="blitz-res-txt" style="margin:0 0 12px; font-size:0.9rem;"></p>
+          <button class="hxh-btn btn-gold" id="blitz-retry-btn">再挑戰一次</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 5 HUNTER EXAM SCENARIOS ==================== -->
+    <section id="tab-scenarios" class="tab-section">
+      <div class="section-banner">
+        <div>
+          <h2 class="display-font">🎯 5大場面模擬 // 獵人試驗實戰對話</h2>
+          <p>每個場面包含 3 輪真實旅遊對話！支援 🔊 選項預聽，亦可開啟 8 秒高壓模式。</p>
+        </div>
+      </div>
+
+      <div class="hxh-panel" style="padding:10px 14px; margin-bottom:14px; display:flex; align-items:center; flex-wrap:wrap; gap:10px;">
+        <button class="ctrl-chip" id="btn-stress-mode">🔥 獵人試驗高壓模式 (8秒倒數＋絕 Zetsu 隱藏提示): OFF</button>
+        <span style="font-size:0.78rem; color:#94A3B8; margin-left:auto;">進入對話自動播放當地人語音</span>
+      </div>
+
+      <div id="scenario-list" class="grid-3"></div>
+
+      <div id="scenario-stage" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+          <strong id="sc-title" class="display-font" style="color:var(--hunter-gold); font-size:1.08rem;"></strong>
+          <button class="hxh-btn btn-ghost" id="sc-back-btn" style="padding:6px 12px; font-size:0.8rem;">← 返回 5 大場面</button>
+        </div>
+
+        <div id="sc-stress-bar" class="stress-bar hidden">
+          <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.86rem; color:#FDA4AF;">
+            <span>🔥 HUNTER EXAM HIGH-PRESSURE</span>
+            <span id="sc-timer-num">8.0s</span>
+          </div>
+          <div class="stress-track"><div class="stress-fill" id="sc-timer-fill" style="width:100%;"></div></div>
+        </div>
+
+        <div class="manga-card" style="padding:15px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+            <span id="sc-npc-role" style="background:var(--ink); color:var(--godspeed-cyan); padding:3px 10px; border-radius:6px; font-size:0.78rem; font-weight:700;"></span>
+            <div style="display:flex; gap:6px;">
+              <button class="mini-btn play" id="sc-replay-npc">🔊 重播</button>
+              <button class="mini-btn" id="sc-peek-btn">👀 睇中文</button>
+            </div>
+          </div>
+          <div id="sc-npc-es" style="font-size:1.25rem; font-weight:700;"></div>
+          <div id="sc-npc-phon" class="phonetic-hint" style="font-size:0.8rem; color:var(--hunter-crimson); font-family:monospace; font-weight:700; margin-top:2px;"></div>
+          <div id="sc-npc-zh" class="hidden" style="margin-top:8px; background:#FEF3C7; border:1.5px solid #0B1014; padding:6px 10px; border-radius:6px; font-size:0.86rem; font-weight:700;"></div>
+        </div>
+
+        <div id="sc-choices"></div>
+
+        <div id="sc-feedback" class="hxh-panel hidden" style="padding:14px; margin-top:12px;">
+          <div id="sc-fb-title" style="font-weight:700; font-size:1rem; margin-bottom:6px;"></div>
+          <div id="sc-fb-desc" style="font-size:0.86rem; color:#CBD5E1; line-height:1.45; margin-bottom:12px;"></div>
+          <button class="hxh-btn btn-gold" id="sc-next-btn">下一輪對話 ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: NEN TRAINING DRILLS ==================== -->
+    <section id="tab-drills" class="tab-section">
+      <div class="section-banner">
+        <div>
+          <h2 class="display-font">⚡ 念能力特訓場 // 円 (En) 盲聽 &amp; 神速三速跟讀</h2>
+          <p>純聽覺反應＋漸進加速跟讀，極速建立西班牙／拉美旅遊口語反射神經！</p>
+        </div>
+      </div>
+
+      <div class="subtab-bar">
+        <button class="ctrl-chip cyan-on drill-sub-btn" data-dmode="blind">🎧 円 (En) 極限盲聽反擊</button>
+        <button class="ctrl-chip drill-sub-btn" data-dmode="shadow">⚡ 神速三速跟讀連擊</button>
+      </div>
+
+      <!-- Drill 1: En Blind Listening Strike -->
+      <div id="drill-blind" class="hxh-panel" style="padding:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div>
+            <strong class="display-font" style="color:var(--godspeed-cyan); font-size:1.05rem;">🎧 円 (En) 極限盲聽反擊</strong>
+            <span id="blind-best" style="margin-left:8px; background:rgba(0,229,255,0.18); border:1px solid var(--godspeed-cyan); color:var(--godspeed-cyan); padding:2px 8px; border-radius:6px; font-size:0.75rem; font-weight:700;">最高分: 0</span>
+            <div style="font-size:0.8rem; color:#94A3B8; margin-top:2px;">唔睇西文字！純聽語音選出正確意思，可開啟 1.2x 神速挑戰。</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="ctrl-chip" id="blind-boost-btn">⚡ 1.2x 加速: OFF</button>
+            <button class="hxh-btn btn-crimson" id="blind-start-btn">開始 5 題盲聽！</button>
+          </div>
+        </div>
+
+        <div id="blind-arena" class="hidden">
+          <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:8px; font-size:0.88rem;">
+            <span>題數: <span id="blind-prog">1 / 5</span></span>
+            <span>⏱️ <span id="blind-timer" style="color:var(--hunter-crimson);">10</span>s</span>
+            <span>連擊: <span id="blind-combo" style="color:var(--godspeed-cyan);">x1</span></span>
+          </div>
+          <div class="en-box">
+            <div class="display-font" style="font-size:0.74rem; letter-spacing:2px; color:var(--godspeed-cyan); font-weight:700;">EN RADAR // AUDIO ONLY</div>
+            <button class="hxh-btn btn-gold" id="blind-replay-btn" style="margin-top:10px;">🔊 重播西文語音</button>
+            <div id="blind-redacted" class="redacted">██████████ [西文機密文字已遮蔽] ██████████</div>
+            <div id="blind-reveal" class="hidden" style="margin-top:10px;">
+              <div id="blind-rev-es" style="font-size:1.25rem; font-weight:700; color:var(--godspeed-cyan);"></div>
+              <div id="blind-rev-phon" class="phonetic-hint" style="font-size:0.8rem; color:#CBD5E1; font-family:monospace;"></div>
+            </div>
+          </div>
+          <div id="blind-choices" class="grid-2"></div>
+        </div>
+      </div>
+
+      <!-- Drill 2: 3-Speed Progressive Shadowing -->
+      <div id="drill-shadow" class="hxh-panel hidden" style="padding:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div>
+            <strong class="display-font" style="color:var(--hunter-gold); font-size:1.05rem;">⚡ 神速三速跟讀連擊 (Ten → Ren → Godspeed)</strong>
+            <span id="sh-best" style="margin-left:8px; background:rgba(245,197,24,0.18); border:1px solid var(--hunter-gold); color:var(--hunter-gold); padding:2px 8px; border-radius:6px; font-size:0.75rem; font-weight:700;">最高連擊: 0</span>
+            <div style="font-size:0.8rem; color:#94A3B8; margin-top:2px;">自動以 0.75x (纏 Ten) → 1.0x (練 Ren) → 1.2x (神速 Godspeed) 帶你開口跟讀！</div>
+          </div>
+          <button class="hxh-btn btn-ghost" id="sh-new-set">🎲 換一組 5 句</button>
+        </div>
+
+        <div class="manga-card" style="padding:16px; text-align:center; margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700; margin-bottom:8px;">
+            <span id="sh-prog">句數: 1 / 5</span>
+            <span id="sh-speed-tag" style="background:var(--ink); color:var(--godspeed-cyan); padding:2px 10px; border-radius:99px;">0.75x Ten → 1.0x Ren → 1.2x Godspeed</span>
+          </div>
+          <div id="sh-cadence" style="display:inline-block; background:var(--hunter-crimson); color:#FFF; padding:4px 12px; border-radius:99px; font-size:0.82rem; font-weight:700; margin-bottom:10px;">準備啟動三速跟讀</div>
+          <div id="sh-es" style="font-size:1.45rem; font-weight:700;"></div>
+          <div id="sh-phon" class="phonetic-hint" style="font-size:0.82rem; color:var(--hunter-crimson); font-family:monospace; font-weight:700; margin-top:2px;"></div>
+          <div id="sh-zh" style="font-size:0.96rem; font-weight:700; color:var(--hunter-emerald); margin-top:6px;"></div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+          <button class="hxh-btn btn-cyan" id="sh-run-btn">🔊 啟動三速跟讀 (0.75x→1.0x→1.2x)</button>
+          <button class="hxh-btn btn-emerald" id="sh-done-btn">✅ 完成跟讀 (+20 XP)</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <button class="nav-tab active" data-tab="hq"><span class="tab-ico">🪪</span>總部</button>
+    <button class="nav-tab" data-tab="phrases"><span class="tab-ico">💬</span>語塊</button>
+    <button class="nav-tab" data-tab="sounds"><span class="tab-ico">🔤</span>發音</button>
+    <button class="nav-tab" data-tab="scenarios"><span class="tab-ico">🎯</span>實戰</button>
+    <button class="nav-tab" data-tab="drills"><span class="tab-ico">⚡</span>特訓</button>
+  </nav>
+
+  <!-- Toast -->
+  <div id="toast" class="toast-box"></div>
+
+  <!-- Backup / Restore Modal -->
+  <div id="backup-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong class="display-font" style="color:var(--hunter-gold); font-size:1.05rem;">💾 LOCAL SAVE &amp; BACKUP</strong>
+        <button class="hxh-btn btn-ghost" id="bk-close" style="padding:4px 10px; font-size:0.78rem;">✕</button>
+      </div>
+      <p style="font-size:0.82rem; color:#CBD5E1; margin:0 0 10px; line-height:1.45;">
+        所有進度自動保存在本機 (<code>hunter_es_progress_v1</code>)。可隨時複製 Save Code 或下載 <code>.json</code> 備份至其他裝置。
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <button class="hxh-btn btn-gold" id="bk-copy" style="font-size:0.8rem;">📋 複製 Save Code</button>
+        <button class="hxh-btn btn-emerald" id="bk-download" style="font-size:0.8rem;">⬇️ 下載 .json</button>
+      </div>
+      <label style="display:block; font-size:0.78rem; color:var(--godspeed-cyan); font-weight:700; margin-bottom:4px;">Save Code (Base64 / JSON):</label>
+      <textarea id="bk-code" class="code-area" placeholder="貼上備份碼以還原進度..."></textarea>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center;">
+        <button class="hxh-btn btn-crimson" id="bk-restore" style="font-size:0.8rem;">♻️ 從代碼還原</button>
+        <label class="hxh-btn btn-ghost" style="font-size:0.8rem; cursor:pointer;">
+          ⬆️ 上傳 .json
+          <input type="file" id="bk-upload" accept=".json,application/json" style="display:none;" />
+        </label>
+      </div>
+      <div id="bk-msg" style="margin-top:8px; font-size:0.8rem; color:#6EE7B7; font-weight:700;"></div>
+    </div>
+  </div>
+
+  <!-- Reset Confirm Modal -->
+  <div id="reset-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width:380px;">
+      <h3 style="margin:0 0 8px; color:var(--hunter-gold);">⚠️ 確認重置獵人檔案？</h3>
+      <p style="margin:0 0 14px; font-size:0.86rem; color:#CBD5E1; line-height:1.45;">重置後會清空所有本機 XP、六大念能力雷達、已掌握語塊及高分紀錄。</p>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="hxh-btn btn-ghost" id="rst-cancel">取消</button>
+        <button class="hxh-btn btn-crimson" id="rst-confirm">確定重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // =========================================================================
+    // 1. STATE & LOCALSTORAGE PERSISTENCE (hunter_es_progress_v1)
+    // =========================================================================
+    const STORAGE_KEY = 'hunter_es_progress_v1';
+    const DEFAULT_STATE = {
+      xp: 0,
+      streak: 0,
+      masteredPhrases: [],
+      blitzBest: 0,
+      blindBest: 0,
+      shadowMaxCombo: 0,
+      scenarioClears: {},
+      prefs: {
+        region: 'es', // 'es' (Spain) | 'latam' (Mexico/LatAm)
+        engine: 'auto',
+        speed: 1.0,
+        sfx: true,
+        zetsu: false
+      },
+      nen: {
+        enhancement: 25,   // Core Survival Phrases
+        emission: 20,      // Shadowing & Speech Velocity
+        transmutation: 20, // Slot Substitution Agility
+        conjuration: 20,   // Sounds & Alphabet Mastery
+        manipulation: 20,  // Real-World Scenario Clears
+        specialization: 20 // Extreme Blind Listening
+      }
+    };
+
+    function deepMergeState(saved) {
+      const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return base;
+      const num = (v, d) => (typeof v === 'number' && Number.isFinite(v) && v >= 0) ? v : d;
+      const obj = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+      const prefs = { ...base.prefs, ...obj(saved.prefs) };
+      if (!['es', 'latam'].includes(prefs.region)) prefs.region = 'es';
+      if (!['auto', 'online', 'webspeech'].includes(prefs.engine)) prefs.engine = 'auto';
+      prefs.speed = [0.75, 1.0, 1.15, 1.2].includes(prefs.speed) ? prefs.speed : 1.0;
+      prefs.sfx = prefs.sfx !== false;
+      prefs.zetsu = prefs.zetsu === true;
+      const nen = { ...base.nen };
+      Object.keys(nen).forEach(k => { nen[k] = Math.min(100, num(obj(saved.nen)[k], nen[k])); });
+      return {
+        xp: num(saved.xp, 0),
+        streak: num(saved.streak, 0),
+        masteredPhrases: Array.isArray(saved.masteredPhrases) ? saved.masteredPhrases.filter(x => typeof x === 'string') : [],
+        blitzBest: num(saved.blitzBest, 0),
+        blindBest: num(saved.blindBest, 0),
+        shadowMaxCombo: num(saved.shadowMaxCombo, 0),
+        scenarioClears: obj(saved.scenarioClears),
+        prefs,
+        nen
+      };
+    }
+
+    let state = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? deepMergeState(JSON.parse(raw)) : deepMergeState(null);
+      } catch (e) {
+        return deepMergeState(null);
+      }
+    })();
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateHQ();
+    }
+
+    function addXP(pts, nenKey, delta) {
+      state.xp += pts;
+      state.streak += 1;
+      if (nenKey && state.nen[nenKey] !== undefined) {
+        state.nen[nenKey] = Math.min(100, state.nen[nenKey] + (delta || 5));
+      }
+      saveState();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2400);
+    }
+
+    function pickRegion(item, field) {
+      const isLatAm = state.prefs.region === 'latam';
+      if (isLatAm && item[field + 'Latam']) return item[field + 'Latam'];
+      return item[field] || '';
+    }
+
+    // =========================================================================
+    // 2. 3-LAYER SPANISH AUDIO ENGINE (HunterAudioEngine)
+    // =========================================================================
+    window.__hxhUtterances = [];
+    const HunterAudioEngine = (() => {
+      const audioEl = document.getElementById('es-tts-player');
+      let audioCtx = null;
+      let unlocked = false;
+      let esVoices = [];
+      let watchdog = null;
+      let tokenCounter = 0;
+
+      function getCtx() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function unlock() {
+        getCtx(); // resume on every gesture: mobile browsers may re-suspend
+        if (unlocked) return;
+        unlocked = true;
+        try { audioEl.muted = false; audioEl.volume = 1.0; } catch (e) {}
+      }
+      ['pointerdown', 'click', 'touchstart'].forEach(ev => window.addEventListener(ev, unlock, { passive: true }));
+
+      function loadVoices() {
+        if (!('speechSynthesis' in window)) return;
+        const all = window.speechSynthesis.getVoices() || [];
+        esVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('es'));
+      }
+      if ('speechSynthesis' in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+
+      function setStatus(txt, playing) {
+        const el = document.getElementById('audio-status-txt');
+        const eq = document.getElementById('eq-bars');
+        if (el) el.textContent = txt;
+        if (eq) eq.classList.toggle('playing', !!playing);
+      }
+
+      function stopAll() {
+        tokenCounter++;
+        clearTimeout(watchdog);
+        try { audioEl.pause(); audioEl.removeAttribute('src'); audioEl.load(); } catch (e) {}
+        if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        setStatus('READY', false);
+      }
+
+      // Layer 3: Pure JS Web Audio API Nen SFX Synthesizer
+      function playSFX(type) {
+        if (!state.prefs.sfx) return;
+        const ctx = getCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        try {
+          if (type === 'scan') {
+            // Hunter License scan chime
+            [880, 1318.5].forEach((f, i) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(f, now + i * 0.055);
+              g.gain.setValueAtTime(0.12, now + i * 0.055);
+              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.09);
+              osc.connect(g).connect(ctx.destination);
+              osc.start(now + i * 0.055); osc.stop(now + i * 0.055 + 0.1);
+            });
+          } else if (type === 'godspeed') {
+            // Killua Godspeed electric zap
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(1400, now);
+            osc.frequency.exponentialRampToValueAtTime(320, now + 0.11);
+            g.gain.setValueAtTime(0.11, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.13);
+          } else if (type === 'nen') {
+            // Nen Aura power-up chord
+            [330, 440, 659.25, 880].forEach((f, i) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(f, now + i * 0.045);
+              g.gain.setValueAtTime(0.1, now + i * 0.045);
+              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.045 + 0.24);
+              osc.connect(g).connect(ctx.destination);
+              osc.start(now + i * 0.045); osc.stop(now + i * 0.045 + 0.25);
+            });
+          } else if (type === 'wrong') {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(160, now);
+            osc.frequency.linearRampToValueAtTime(105, now + 0.22);
+            g.gain.setValueAtTime(0.14, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.24);
+          } else if (type === 'tick') {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(980, now);
+            g.gain.setValueAtTime(0.08, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.045);
+          }
+        } catch (e) {}
+      }
+
+      function getLocale() {
+        return state.prefs.region === 'latam' ? 'es-MX' : 'es-ES';
+      }
+
+      function speakOnline(text, rate, tok, onEnd, onFail) {
+        const tl = getLocale();
+        const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${tl}&q=${encodeURIComponent(text)}`;
+        let started = false;
+        clearTimeout(watchdog);
+
+        audioEl.onplaying = () => {
+          if (tok !== tokenCounter) return;
+          started = true;
+          clearTimeout(watchdog);
+          setStatus(`ONLINE (${tl})`, true);
+        };
+        audioEl.onended = () => {
+          if (tok !== tokenCounter) return;
+          clearTimeout(watchdog);
+          setStatus('READY', false);
+          if (onEnd) onEnd();
+        };
+        audioEl.onerror = () => {
+          if (tok !== tokenCounter || started) return;
+          clearTimeout(watchdog);
+          onFail();
+        };
+
+        watchdog = setTimeout(() => {
+          if (tok !== tokenCounter || started) return;
+          try { audioEl.pause(); } catch (e) {}
+          onFail();
+        }, 1800);
+
+        try {
+          audioEl.src = url;
+          audioEl.playbackRate = rate;
+          const p = audioEl.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {
+              if (tok !== tokenCounter || started) return;
+              clearTimeout(watchdog);
+              onFail();
+            });
+          }
+        } catch (e) {
+          clearTimeout(watchdog);
+          onFail();
+        }
+      }
+
+      function speakWebSpeech(text, rate, tok, onEnd, onFail) {
+        if (!('speechSynthesis' in window)) { onFail(); return; }
+        const synth = window.speechSynthesis;
+        const needCancel = synth.speaking || synth.pending;
+        if (needCancel) { try { synth.cancel(); } catch (e) {} }
+
+        setTimeout(() => {
+          if (tok !== tokenCounter) return;
+          try { synth.resume(); } catch (e) {}
+          const locale = getLocale();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = locale;
+          u.rate = rate;
+          const exact = esVoices.find(v => v.lang.toLowerCase() === locale.toLowerCase());
+          if (exact) u.voice = exact;
+          else if (esVoices.length > 0) u.voice = esVoices[0];
+
+          window.__hxhUtterances.push(u);
+          if (window.__hxhUtterances.length > 8) window.__hxhUtterances.shift();
+
+          let started = false;
+          clearTimeout(watchdog);
+          u.onstart = () => {
+            if (tok !== tokenCounter) return;
+            started = true;
+            clearTimeout(watchdog);
+            setStatus('SYSTEM TTS', true);
+          };
+          u.onend = () => {
+            if (tok !== tokenCounter) return;
+            clearTimeout(watchdog);
+            setStatus('READY', false);
+            if (onEnd) onEnd();
+          };
+          u.onerror = () => {
+            if (tok !== tokenCounter) return;
+            clearTimeout(watchdog);
+            onFail();
+          };
+          watchdog = setTimeout(() => {
+            if (tok !== tokenCounter || started) return;
+            onFail();
+          }, 1800);
+
+          try { synth.speak(u); } catch (e) { clearTimeout(watchdog); onFail(); }
+        }, needCancel ? 50 : 10);
+      }
+
+      function speak(text, opts = {}) {
+        unlock();
+        const clean = String(text || '').trim();
+        if (!clean) return;
+        stopAll();
+        const tok = ++tokenCounter;
+        const rate = opts.rate || state.prefs.speed || 1.0;
+        const onEnd = opts.onEnd || null;
+        const failAll = () => {
+          if (tok !== tokenCounter) return;
+          setStatus('CHECK VOLUME', false);
+          if (onEnd) setTimeout(onEnd, 700);
+        };
+
+        if (state.prefs.engine === 'webspeech') {
+          speakWebSpeech(clean, rate, tok, onEnd, () => speakOnline(clean, rate, tok, onEnd, failAll));
+        } else if (state.prefs.engine === 'online') {
+          speakOnline(clean, rate, tok, onEnd, () => speakWebSpeech(clean, rate, tok, onEnd, failAll));
+        } else {
+          speakOnline(clean, rate, tok, onEnd, () => speakWebSpeech(clean, rate, tok, onEnd, failAll));
+        }
+      }
+
+      return { speak, stopAll, playSFX };
+    })();
+
+    // =========================================================================
+    // 3. DATA: 32 MODERN SPOKEN SPANISH PHRASES (WITH ES / LATAM VARIANTS)
+    // =========================================================================
+    const CATEGORIES = [
+      { id: 'all', label: '全部 (32)' },
+      { id: 'survival', label: '⚡ 生存必備' },
+      { id: 'food', label: '🍷 餐廳點餐' },
+      { id: 'transit', label: '🚇 交通問路' },
+      { id: 'shop', label: '🛍️ 購物付款' },
+      { id: 'hotel', label: '🏨 酒店應急' },
+      { id: 'social', label: '💬 社交口語' }
+    ];
+
+    const PHRASES = [
+      // Survival (6)
+      { id: 's1', cat: 'survival', es: '¡Hola! ¿Qué tal?', phon: 'OH-lah, keh tahl', zh: '你好！點呀？ (Hi! How’s it going?)', tip: '比教科書 "¿Cómo está usted?" 自然十倍，日夜通用。' },
+      { id: 's2', cat: 'survival', es: 'Perdona...', esLatam: 'Disculpa...', phon: 'pehr-DOH-nah', phonLatam: 'dees-KOOL-pah', zh: '唔該／借過 (Excuse me)', tip: '西班牙叫侍應或借過多用 Perdona；拉美常用 Disculpa。' },
+      { id: 's3', cat: 'survival', es: 'Más despacio, por favor.', phon: 'mahs dehs-PAH-syoh, pohr fah-BOHR', zh: '唔該講慢啲 (Slower, please)', tip: '當地人講嘢太快時即刻用呢句！' },
+      { id: 's4', cat: 'survival', es: '¿Me puedes ayudar?', phon: 'meh PWEH-dehs ah-yoo-DAHR', zh: '可以幫我手嗎？ (Can you help me?)', tip: '簡短自然，問路或買飛最常用。' },
+      { id: 's5', cat: 'survival', es: 'No entiendo.', phon: 'noh ehn-TYEHN-doh', zh: '我唔明白 (I don’t understand)', tip: '直接坦白講，對方就會換簡單字講。' },
+      { id: 's6', cat: 'survival', es: '¿Dónde está el baño?', phon: 'DOHN-deh ehs-TAH ehl BAH-nyoh', zh: '洗手間喺邊？ (Where is the restroom?)', tip: '旅遊必備第一神句，餐廳商場通用。' },
+
+      // Food & Drinks (7)
+      { id: 's7', cat: 'food', es: '¿Me pones un café con leche?', esLatam: '¿Me das un café con leche?', phon: 'meh POH-nehs oon kah-FEH kohn LEH-cheh', phonLatam: 'meh dahs oon kah-FEH kohn LEH-cheh', zh: '唔該一杯鮮奶咖啡', tip: '西班牙酒吧/Cafe 落單最地道用 "¿Me pones...?"；拉美用 "¿Me das...?"。' },
+      { id: 's8', cat: 'food', es: 'La cuenta, porfa.', phon: 'lah KWEHN-tah, POHR-fah', zh: '唔該埋單 (The bill, please)', tip: 'porfa 係 por favor 嘅現代口語簡稱，好親切！' },
+      { id: 's9', cat: 'food', es: 'Sin hielo, por favor.', phon: 'seen YEH-loh, pohr fah-BOHR', zh: '唔該走冰 (No ice, please)', tip: '可以隨時換成 Sin picante (走辣) 或 Sin cilantro (走芫荽)。' },
+      { id: 's10', cat: 'food', es: 'Para llevar.', phon: 'PAH-rah yeh-BAHR', zh: '外賣帶走 (To go / Takeaway)', tip: '咖啡店同小食店必講，堂食則講 Para tomar aquí。' },
+      { id: 's11', cat: 'food', es: 'Una mesa para uno.', phon: 'OO-nah MEH-sah PAH-rah OO-noh', zh: '一位唔該 (A table for one)', tip: '兩位就講 Una mesa para dos。' },
+      { id: 's12', cat: 'food', es: '¡Qué rico!', phon: 'keh REE-koh', zh: '好好味呀！ (So delicious!)', tip: '讚食物好食最常用口語，比 delicioso 更貼地。' },
+      { id: 's13', cat: 'food', es: 'Un zumo de naranja y patatas.', esLatam: 'Un jugo de naranja y papas.', phon: 'oon THOO-moh deh nah-RAHN-hah ee pah-TAH-tahs', phonLatam: 'oon HOO-goh deh nah-RAHN-hah ee PAH-pahs', zh: '一杯橙汁同薯仔/薯條', tip: '經典地區差異：西班牙講 zumo / patatas；拉美講 jugo / papas。' },
+
+      // Transit (5)
+      { id: 's14', cat: 'transit', es: 'Quiero coger el metro.', esLatam: 'Quiero tomar el metro.', phon: 'KYEH-roh koh-HEHR ehl MEH-troh', phonLatam: 'KYEH-roh toh-MAHR ehl MEH-troh', zh: '我想搭地鐵', tip: '⚠️ 重要地區差異：西班牙搭車用 coger，但喺拉美一定要用 tomar！' },
+      { id: 's15', cat: 'transit', es: 'Un billete para Madrid, porfa.', esLatam: 'Un boleto para el centro, porfa.', phon: 'oon bee-YEH-teh PAH-rah mah-DREED', phonLatam: 'oon boh-LEH-toh PAH-rah ehl SEHN-troh', zh: '唔該一張車飛', tip: '西班牙車票多叫 billete；墨西哥/拉美叫 boleto。' },
+      { id: 's16', cat: 'transit', es: '¿Qué andén es?', phon: 'keh ahn-DEHN ehs', zh: '係幾號月台？ (Which platform?)', tip: '火車站趕車時直接問職員，簡潔有力。' },
+      { id: 's17', cat: 'transit', es: '¿Esta es mi parada?', phon: 'EHS-tah ehs mee pah-RAH-dah', zh: '呢個係我落車嗰個站嗎？', tip: '坐巴士或地鐵怕過站時必問。' },
+      { id: 's18', cat: 'transit', es: '¿Está lejos de aquí?', phon: 'ehs-TAH LEH-hohs deh ah-KEE', zh: '離呢度遠唔遠？ (Is it far from here?)', tip: '問路時判斷行路定搭車最實用。' },
+
+      // Shopping & Pay (5)
+      { id: 's19', cat: 'shop', es: 'Solo estoy mirando.', phon: 'SOH-loh ehs-TOY mee-RAHN-doh', zh: '我淨係睇下先 (Just looking)', tip: '行選物店或市集防推銷必備句。' },
+      { id: 's20', cat: 'shop', es: '¿Cuánto cuesta esto?', phon: 'KWAHN-toh KWEHS-tah EHS-toh', zh: '呢個幾錢？ (How much is this?)', tip: '指住件貨直接問，全西語區通用。' },
+      { id: 's21', cat: 'shop', es: '¿Puedo pagar con tarjeta?', phon: 'PWEH-doh pah-GAHR kohn tahr-HEH-tah', zh: '可以碌卡嗎？ (Can I pay by card?)', tip: '現金則係 en efectivo。' },
+      { id: 's22', cat: 'shop', es: '¿Tienes una talla más grande?', phon: 'TYEH-nehs OO-nah TAH-yah mahs GRAHN-deh', zh: '有冇大一碼？ (A larger size?)', tip: '細一碼講 más pequeña。' },
+      { id: 's23', cat: 'shop', es: 'Me lo llevo.', phon: 'meh loh YEH-boh', zh: '我要呢個！ (I’ll take it)', tip: '決定買嗰陣講呢句，超地道！' },
+
+      // Hotel & Emergency (5)
+      { id: 's24', cat: 'hotel', es: 'Tengo una reserva.', phon: 'TEHN-goh OO-nah reh-SEHR-bah', zh: '我有訂房 (I have a reservation)', tip: '行去酒店前台遞護照時講呢句就得。' },
+      { id: 's25', cat: 'hotel', es: '¿Cuál es la clave del wifi?', phon: 'kwahl ehs lah KLAH-beh dehl WEE-fee', zh: 'Wi-Fi 密碼係咩？', tip: '酒店同 Cafe 通用，簡短直接。' },
+      { id: 's26', cat: 'hotel', es: '¿Puedo dejar las maletas aquí?', phon: 'PWEH-doh deh-HAHR lahs mah-LEH-tahs ah-KEE', zh: '可以寄存行李嗎？', tip: 'Check-in 前或 Check-out 後必用。' },
+      { id: 's27', cat: 'hotel', es: 'Necesito algo para el dolor de cabeza.', phon: 'neh-seh-SEE-toh AHL-goh PAH-rah ehl doh-LOHR deh kah-BEH-sah', zh: '我需要止頭痛藥', tip: '去藥局 (Farmacia) 買藥最常用句型。' },
+      { id: 's28', cat: 'hotel', es: 'Soy alérgico a los frutos secos.', phon: 'soy ah-LEHR-hee-koh ah lohs FROO-tohs SEH-kohs', zh: '我對堅果過敏', tip: '女性講 alérgica。食物安全保命句！' },
+
+      // Social Casual (4)
+      { id: 's29', cat: 'social', es: '¡Vale, genial!', esLatam: '¡Dale, genial!', phon: 'BAH-leh, heh-NYAHL', phonLatam: 'DAH-leh, heh-NYAHL', zh: '好呀，正！ (Okay, awesome!)', tip: '西班牙萬用 OK 係 ¡Vale!；拉美最常用 ¡Dale! 或 ¡Claro!。' },
+      { id: 's30', cat: 'social', es: 'No pasa nada.', phon: 'noh PAH-sah NAH-dah', zh: '冇事／唔緊要 (No worries)', tip: '對方講對唔住時最自然嘅回應。' },
+      { id: 's31', cat: 'social', es: '¡Muchas gracias!', phon: 'MOO-chahs GRAH-syahs', zh: '多謝晒！ (Thanks a lot!)', tip: '熱情禮貌，加個微笑零距離。' },
+      { id: 's32', cat: 'social', es: '¡Hasta luego!', phon: 'AHS-tah LWEH-goh', zh: '遲啲見／拜拜 (See you later!)', tip: '日常道別比 Adiós 更輕鬆友善。' }
+    ];
+
+    const SLOT_FRAMES = [
+      {
+        label: '點餐：¿Me pones/das [ITEM]?',
+        buildEs: s => state.prefs.region === 'latam' ? `¿Me das ${s.esLatam || s.es}, por favor?` : `¿Me pones ${s.es}, por favor?`,
+        buildPhon: s => state.prefs.region === 'latam' ? `meh dahs ${s.phonLatam || s.phon}, pohr fah-BOHR` : `meh POH-nehs ${s.phon}, pohr fah-BOHR`,
+        buildZh: s => `唔該俾我一份「${s.zh}」`,
+        slots: [
+          { es: 'una cerveza fría', phon: 'OO-nah sehr-BEH-sah FREE-ah', zh: '凍啤酒' },
+          { es: 'un café con leche', phon: 'oon kah-FEH kohn LEH-cheh', zh: '鮮奶咖啡' },
+          { es: 'agua sin gas', phon: 'AH-gwah seen gahs', zh: '無氣水' },
+          { es: 'unas patatas bravas', esLatam: 'unos tacos al pastor', phon: 'OO-nahs pah-TAH-tahs BRAH-bahs', phonLatam: 'OO-nohs TAH-kohs ahl pahs-TOHR', zh: '招牌小食' }
+        ]
+      },
+      {
+        label: '問路：¿Dónde está [PLACE]?',
+        buildEs: s => `¿Dónde está ${s.es}?`,
+        buildPhon: s => `DOHN-deh ehs-TAH ${s.phon}`,
+        buildZh: s => `請問「${s.zh}」喺邊？`,
+        slots: [
+          { es: 'el metro', phon: 'ehl MEH-troh', zh: '地鐵站' },
+          { es: 'la farmacia', phon: 'lah fahr-MAH-syah', zh: '藥局' },
+          { es: 'el baño', phon: 'ehl BAH-nyoh', zh: '洗手間' },
+          { es: 'la salida', phon: 'lah sah-LEE-dah', zh: '出口' }
+        ]
+      },
+      {
+        label: '走配料：Sin [ITEM], por favor',
+        buildEs: s => `Sin ${s.es}, por favor.`,
+        buildPhon: s => `seen ${s.phon}, pohr fah-BOHR`,
+        buildZh: s => `唔該走「${s.zh}」`,
+        slots: [
+          { es: 'hielo', phon: 'YEH-loh', zh: '冰' },
+          { es: 'picante', phon: 'pee-KAHN-teh', zh: '辣' },
+          { es: 'cebolla', phon: 'seh-BOH-yah', zh: '洋蔥' },
+          { es: 'azúcar', phon: 'ah-SOO-kahr', zh: '糖' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. DATA: 27-LETTER ALPHABET + DIGRAPHS & PRONUNCIATION RULES
+    // =========================================================================
+    const ALPHABET = [
+      { c: 'A', n: 'a', w: 'Agua', zh: '水' },
+      { c: 'B', n: 'be', w: 'Baño', zh: '洗手間' },
+      { c: 'C', n: 'ce', w: 'Café', zh: '咖啡' },
+      { c: 'CH', n: 'che', w: 'Churros', zh: '西班牙油條', dg: true },
+      { c: 'D', n: 'de', w: 'Dinero', zh: '錢' },
+      { c: 'E', n: 'e', w: 'Entrada', zh: '入口' },
+      { c: 'F', n: 'efe', w: 'Farmacia', zh: '藥局' },
+      { c: 'G', n: 'ge', w: 'Gracias', zh: '多謝' },
+      { c: 'H', n: 'hache (無聲)', w: 'Hola', zh: '你好' },
+      { c: 'I', n: 'i', w: 'Izquierda', zh: '左邊' },
+      { c: 'J', n: 'jota (喉音H)', w: 'Jamón', zh: '火腿' },
+      { c: 'K', n: 'ka', w: 'Kilo', zh: '公斤' },
+      { c: 'L', n: 'ele', w: 'Leche', zh: '牛奶' },
+      { c: 'LL', n: 'elle (Y音)', w: 'Calle', zh: '街道', dg: true },
+      { c: 'M', n: 'eme', w: 'Metro', zh: '地鐵' },
+      { c: 'N', n: 'ene', w: 'Noche', zh: '夜晚' },
+      { c: 'Ñ', n: 'eñe (ny)', w: 'España', zh: '西班牙' },
+      { c: 'O', n: 'o', w: 'Oferta', zh: '特價' },
+      { c: 'P', n: 'pe', w: 'Playa', zh: '沙灘' },
+      { c: 'Q', n: 'cu (K音)', w: 'Queso', zh: '芝士' },
+      { c: 'R', n: 'ere', w: 'Reserva', zh: '訂房' },
+      { c: 'RR', n: 'erre (彈舌)', w: 'Perro', zh: '狗', dg: true },
+      { c: 'S', n: 'ese', w: 'Salida', zh: '出口' },
+      { c: 'T', n: 'te', w: 'Tarjeta', zh: '信用卡' },
+      { c: 'U', n: 'u', w: 'Uno', zh: '一' },
+      { c: 'V', n: 'uve (B音)', w: 'Vino', zh: '紅酒' },
+      { c: 'W', n: 'uve doble', w: 'Wifi', zh: 'Wi-Fi' },
+      { c: 'X', n: 'equis', w: 'Taxi', zh: '的士' },
+      { c: 'Y', n: 'ye', w: 'Yo', zh: '我' },
+      { c: 'Z', n: 'zeta', w: 'Zumo', zh: '果汁' }
+    ];
+
+    const PRON_RULES = [
+      { title: '1. 隱形字母 H (Silent H)', desc: '西文嘅 H 永遠唔發音！', examples: ['Hola (你好)', 'Hotel (酒店)', 'Hielo (冰)'] },
+      { title: '2. 喉音 J / Ge / Gi', desc: 'J 以及 e/i 前面嘅 G 讀似英文加強版 H（喉嚨微擦）。', examples: ['Jamón (火腿)', 'Gente (人)', 'Tarjeta (卡)'] },
+      { title: '3. 招牌波浪 Ñ (ny)', desc: '讀音似英文 canyon 嘅 "ny" 或粵語「釀」嘅聲母。', examples: ['Baño (洗手間)', 'España (西班牙)', 'Mañana (聽日)'] },
+      { title: '4. 雙 R 彈舌 (RR)', desc: 'RR 或字首嘅 R 需要輕微彈舌，區分單字意思。', examples: ['Perro (狗)', 'Correo (郵局)', 'Arroz (飯)'] },
+      { title: '5. 雙 L 讀 Y (LL)', desc: 'LL 通常讀似英文 "Y"（阿根廷會讀似 sh）。', examples: ['Calle (街道)', 'Paella (海鮮飯)', 'Llevar (外賣)'] },
+      { title: '6. C / Z 西班牙 vs 拉美', desc: '西班牙 (ES) 喺 e/i 前嘅 C 同 Z 讀似英文 "th"；拉美全部讀 "S"！', examples: ['Cerveza (啤酒)', 'Gracias (多謝)', 'Plaza (廣場)'] },
+      { title: '7. QU / GU 組合', desc: 'que/qui 入面嘅 u 唔發音（讀 ke/ki）；gua 嘅 u 要發音。', examples: ['Queso (芝士)', 'Aquí (呢度)', 'Agua (水)'] },
+      { title: '8. 重音符號 (á é í ó ú)', desc: '有重音符號嘅音節要讀重少少，有時會改變意思！', examples: ['Café (咖啡)', 'Teléfono (電話)', 'Sí (係)'] }
+    ];
+
+    // =========================================================================
+    // 5. DATA: 5 HUNTER EXAM REAL-WORLD SCENARIOS (3 TURNS EACH)
+    // =========================================================================
+    const SCENARIOS = [
+      {
+        id: 'tapas',
+        loc: '🍷 BAR DE TAPAS // MADRID & CDMX',
+        title: '1. Tapas 酒吧點餐',
+        desc: '落單飲品、走冰要求，以及用地道口語埋單。',
+        steps: [
+          {
+            role: '侍應 (Camarero)',
+            es: '¡Hola! ¿Qué te pongo para beber?',
+            esLatam: '¡Hola! ¿Qué te traigo de tomar?',
+            phon: 'OH-lah, keh teh POHN-goh PAH-rah beh-BEHR',
+            phonLatam: 'OH-lah, keh teh TRAH-ee-goh deh toh-MAHR',
+            zh: '你好！想飲啲咩？',
+            choices: [
+              { es: '¿Me pones una cerveza fría, porfa?', esLatam: '¿Me das una cerveza fría, porfa?', phon: 'meh POH-nehs OO-nah sehr-BEH-sah FREE-ah', ok: true, fb: '完美！現代酒吧落單最自然講法！' },
+              { es: 'Solo estoy mirando.', phon: 'SOH-loh ehs-TOY mee-RAHN-doh', ok: false, fb: '呢句係行街用嘅「我淨係睇下先」，坐低咗就點嘢飲啦！' },
+              { es: '¿Qué andén es?', phon: 'keh ahn-DEHN ehs', ok: false, fb: '呢度係酒吧唔係火車站月台！' }
+            ]
+          },
+          {
+            role: '侍應 (Camarero)',
+            es: '¿Con hielo o sin hielo?',
+            phon: 'kohn YEH-loh oh seen YEH-loh',
+            zh: '要唔要冰？',
+            choices: [
+              { es: 'Sin hielo, por favor.', phon: 'seen YEH-loh, pohr fah-BOHR', ok: true, fb: '清楚俐落！旅遊點飲品必備。' },
+              { es: 'Tengo una reserva.', phon: 'TEHN-goh OO-nah reh-SEHR-bah', ok: false, fb: '呢句係酒店 Check-in 用嘅「我有訂房」。' },
+              { es: 'No entiendo.', phon: 'noh ehn-TYEHN-doh', ok: false, fb: '侍應問緊你要唔要冰 (hielo)！' }
+            ]
+          },
+          {
+            role: '侍應 (Camarero)',
+            es: '¿Algo más o te traigo la cuenta?',
+            phon: 'AHL-goh mahs oh teh TRAH-ee-goh lah KWEHN-tah',
+            zh: '仲要唔要其他嘢，定係幫你埋單？',
+            choices: [
+              { es: '¡Qué rico! La cuenta, porfa. ¿Puedo pagar con tarjeta?', phon: 'keh REE-koh, lah KWEHN-tah POHR-fah', ok: true, fb: '滿分獵人級回應！讚好食＋埋單＋問碌卡一氣呵成！' },
+              { es: 'Más despacio, por favor.', phon: 'mahs dehs-PAH-syoh', ok: false, fb: '今次其實好易明，可以直接埋單！' },
+              { es: 'Para llevar.', phon: 'PAH-rah yeh-BAHR', ok: false, fb: '食完喇，直接講 La cuenta 埋單就得。' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'metro',
+        loc: '🚇 ESTACIÓN DE METRO // TRANSIT',
+        title: '2. 火車與地鐵站',
+        desc: '買車票、問月台號碼，同確認落車站。',
+        steps: [
+          {
+            role: '售票職員',
+            es: 'Buenos días, ¿qué necesitas?',
+            phon: 'BWEH-nohs DEE-ahs, keh neh-seh-SEE-tahs',
+            zh: '早晨，需要啲咩？',
+            choices: [
+              { es: 'Un billete para el centro, porfa.', esLatam: 'Un boleto para el centro, porfa.', phon: 'oon bee-YEH-teh PAH-rah ehl SEHN-troh', ok: true, fb: '超自然！自動配合你所選嘅 ES / LatAm 地區用詞。' },
+              { es: 'Una mesa para uno.', phon: 'OO-nah MEH-sah PAH-rah OO-noh', ok: false, fb: '呢度係售票處唔係餐廳！' },
+              { es: 'Me lo llevo.', phon: 'meh loh YEH-boh', ok: false, fb: '買車票講 Un billete / boleto 會更準確。' }
+            ]
+          },
+          {
+            role: '站務員',
+            es: 'Aquí tienes. El tren sale en cinco minutos.',
+            phon: 'ah-KEE TYEH-nehs, ehl trehn SAH-leh ehn SEEN-koh mee-NOO-tohs',
+            zh: '俾你。架火車五分鐘後開。',
+            choices: [
+              { es: '¡Gracias! ¿Qué andén es?', phon: 'GRAH-syahs, keh ahn-DEHN ehs', ok: true, fb: '趕車時直接問月台號碼，效率極高！' },
+              { es: '¿Cuál es la clave del wifi?', phon: 'kwahl ehs lah KLAH-beh dehl WEE-fee', ok: false, fb: '仲有五分鐘開車，搵月台先啦！' },
+              { es: 'Sin hielo, por favor.', phon: 'seen YEH-loh', ok: false, fb: '唔關冰塊事呀！' }
+            ]
+          },
+          {
+            role: '同車乘客',
+            es: 'La próxima parada es Sol.',
+            phon: 'lah PROHK-see-mah pah-RAH-dah ehs sohl',
+            zh: '下一個站係 Sol。',
+            choices: [
+              { es: '¡Vale, genial! Muchas gracias.', esLatam: '¡Dale, genial! Muchas gracias.', phon: 'BAH-leh heh-NYAHL, MOO-chahs GRAH-syahs', ok: true, fb: '地道又友善嘅回應！' },
+              { es: 'La cuenta, porfa.', phon: 'lah KWEHN-tah POHR-fah', ok: false, fb: '搭地鐵唔使問乘客埋單！' },
+              { es: 'Soy alérgico.', phon: 'soy ah-LEHR-hee-koh', ok: false, fb: '答非所問喇！' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'market',
+        loc: '🛍️ MERCADO Y TIENDA // SHOPPING',
+        title: '3. 當地市集與選物店',
+        desc: '輕鬆睇衫、問碼數、問價錢同決定購買。',
+        steps: [
+          {
+            role: '店員',
+            es: '¡Hola! ¿Buscas algo en especial?',
+            phon: 'OH-lah, BOOS-kahs AHL-goh ehn ehs-peh-SYAHL',
+            zh: '你好！搵緊啲咩特別款嗎？',
+            choices: [
+              { es: 'Gracias, solo estoy mirando.', phon: 'GRAH-syahs, SOH-loh ehs-TOY mee-RAHN-doh', ok: true, fb: '行街防壓力神句，禮貌又自然！' },
+              { es: '¿Dónde está el baño?', phon: 'DOHN-deh ehs-TAH ehl BAH-nyoh', ok: false, fb: '如果你係想睇衫，講 Solo estoy mirando 先啱。' },
+              { es: '¿Esta es mi parada?', phon: 'EHS-tah ehs mee pah-RAH-dah', ok: false, fb: '呢句係搭車問落車站！' }
+            ]
+          },
+          {
+            role: '店員',
+            es: 'Esa chaqueta queda genial. ¿Te la quieres probar?',
+            phon: 'EH-sah chah-KEH-tah KEH-dah heh-NYAHL',
+            zh: '嗰件外套好靚喎，想唔想試下？',
+            choices: [
+              { es: 'Sí, ¿tienes una talla más grande?', phon: 'see, TYEH-nehs OO-nah TAH-yah mahs GRAHN-deh', ok: true, fb: '試衫必備句！大一碼 más grande，細一碼 más pequeña。' },
+              { es: 'Para llevar.', phon: 'PAH-rah yeh-BAHR', ok: false, fb: '買衫通常講 Me lo llevo，Para llevar 係外賣食物用。' },
+              { es: 'No pasa nada.', phon: 'noh PAH-sah NAH-dah', ok: false, fb: '問緊你要唔要試身喎！' }
+            ]
+          },
+          {
+            role: '店員',
+            es: 'Cuesta cuarenta euros.',
+            phon: 'KWEHS-tah kwah-REHN-tah EH-oo-rohs',
+            zh: '呢件 40 歐羅。',
+            choices: [
+              { es: '¡Me lo llevo! ¿Puedo pagar con tarjeta?', phon: 'meh loh YEH-boh, PWEH-doh pah-GAHR kohn tahr-HEH-tah', ok: true, fb: '完美收尾！' },
+              { es: 'Un café con leche.', phon: 'oon kah-FEH kohn LEH-cheh', ok: false, fb: '呢度係衫舖唔係 Cafe！' },
+              { es: '¡Qué rico!', phon: 'keh REE-koh', ok: false, fb: '件衫唔食得架！' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'hotel',
+        loc: '🏨 RECEPCIÓN DEL HOTEL // CHECK-IN',
+        title: '4. 酒店入住與需求',
+        desc: 'Check-in 登記、問 Wi-Fi 密碼，同寄存行李。',
+        steps: [
+          {
+            role: '酒店前台',
+            es: '¡Bienvenido! ¿En qué te puedo ayudar?',
+            phon: 'byehn-beh-NEE-doh, ehn keh teh PWEH-doh ah-yoo-DAHR',
+            zh: '歡迎光臨！請問有咩幫到你？',
+            choices: [
+              { es: 'Hola, tengo una reserva.', phon: 'OH-lah, TEHN-goh OO-nah reh-SEHR-bah', ok: true, fb: '簡潔準確，即刻辦理入住！' },
+              { es: 'Solo estoy mirando.', phon: 'SOH-loh ehs-TOY mee-RAHN-doh', ok: false, fb: '你係嚟 Check-in 架！' },
+              { es: 'La cuenta, porfa.', phon: 'lah KWEHN-tah POHR-fah', ok: false, fb: '啱啱先到，未使埋單！' }
+            ]
+          },
+          {
+            role: '酒店前台',
+            es: 'Tu habitación está lista a las tres. ¿Necesitas algo mientras tanto?',
+            phon: 'too ah-bee-tah-SYOHN ehs-TAH LEES-tah ah lahs trehs',
+            zh: '你間房三點先準備好，期間需要啲咩嗎？',
+            choices: [
+              { es: '¿Puedo dejar las maletas aquí?', phon: 'PWEH-doh deh-HAHR lahs mah-LEH-tahs ah-KEE', ok: true, fb: '早到寄存行李最實用！' },
+              { es: '¿Cuánto cuesta esto?', phon: 'KWAHN-toh KWEHS-tah EHS-toh', ok: false, fb: '寄存行李免費，問寄存先啱！' },
+              { es: '¿Qué andén es?', phon: 'keh ahn-DEHN ehs', ok: false, fb: '酒店冇火車月台呀！' }
+            ]
+          },
+          {
+            role: '酒店前台',
+            es: '¡Claro! Aquí tienes tu ticket de equipaje.',
+            phon: 'KLAH-roh, ah-KEE TYEH-nehs too TEE-keht',
+            zh: '當然可以！呢張係你嘅行李牌。',
+            choices: [
+              { es: '¡Gracias! ¿Cuál es la clave del wifi?', phon: 'GRAH-syahs, kwahl ehs lah KLAH-beh dehl WEE-fee', ok: true, fb: '即刻連 Wi-Fi 搵路食飯，特工必備！' },
+              { es: 'Sin hielo, por favor.', phon: 'seen YEH-loh', ok: false, fb: '唔關飲品事！' },
+              { es: 'Me lo llevo.', phon: 'meh loh YEH-boh', ok: false, fb: '行李寄存咗唔使講 Me lo llevo！' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'pharmacy',
+        loc: '💊 FARMACIA Y URGENCIA // EMERGENCY',
+        title: '5. 藥局與突發狀況',
+        desc: '買止痛藥、要求對方講慢啲，同講出過敏情況。',
+        steps: [
+          {
+            role: '藥劑師 (Farmacéutico)',
+            es: 'Buenas tardes, ¿qué te pasa?',
+            phon: 'BWEH-nahs TAHR-dehs, keh teh PAH-sah',
+            zh: '午安，請問邊度唔舒服？',
+            choices: [
+              { es: 'Necesito algo para el dolor de cabeza.', phon: 'neh-seh-SEE-toh AHL-goh PAH-rah ehl doh-LOHR deh kah-BEH-sah', ok: true, fb: '清楚講出症狀，藥劑師即刻幫到你！' },
+              { es: 'Una mesa para uno.', phon: 'OO-nah MEH-sah PAH-rah OO-noh', ok: false, fb: '藥局冇餐枱架！' },
+              { es: '¡Hasta luego!', phon: 'AHS-tah LWEH-goh', ok: false, fb: '仲未買藥唔好走住！' }
+            ]
+          },
+          {
+            role: '藥劑師 (Farmacéutico)',
+            es: 'Tienes que tomar una pastilla cada ocho horas después de comer.',
+            phon: 'TYEH-nehs keh toh-MAHR OO-nah pahs-TEE-yah KAH-dah OH-choh OH-rahs',
+            zh: '每八個鐘飯後食一粒。',
+            choices: [
+              { es: 'Perdona, más despacio, por favor.', esLatam: 'Disculpa, más despacio, por favor.', phon: 'pehr-DOH-nah, mahs dehs-PAH-syoh', ok: true, fb: '食藥指示一定要聽清楚，叫對方講慢啲最穩陣！' },
+              { es: '¡Qué rico!', phon: 'keh REE-koh', ok: false, fb: '藥丸唔係美食呀！' },
+              { es: 'Solo estoy mirando.', phon: 'SOH-loh ehs-TOY mee-RAHN-doh', ok: false, fb: '買藥唔好用呢句！' }
+            ]
+          },
+          {
+            role: '藥劑師 (Farmacéutico)',
+            es: 'Sin problema. ¿Eres alérgico a algún medicamento?',
+            phon: 'seen proh-BLEH-mah, EH-rehs ah-LEHR-hee-koh',
+            zh: '冇問題。你有冇對任何藥物或食物過敏？',
+            choices: [
+              { es: 'Soy alérgico a los frutos secos. ¡Muchas gracias!', phon: 'soy ah-LEHR-hee-koh ah lohs FROO-tohs SEH-kohs', ok: true, fb: '安全第一！順利完成所有突發應對！' },
+              { es: '¿Dónde está el metro?', phon: 'DOHN-deh ehs-TAH ehl MEH-troh', ok: false, fb: '先答對方過敏問題！' },
+              { es: 'Para llevar.', phon: 'PAH-rah yeh-BAHR', ok: false, fb: '答非所問喇！' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 6. TOP BAR CONTROLS & NAVIGATION
+    // =========================================================================
+    function applyPrefsToUI() {
+      const regBtn = document.getElementById('btn-region');
+      const isLatAm = state.prefs.region === 'latam';
+      regBtn.textContent = isLatAm ? '🌎 LATAM' : '🇪🇸 ES';
+      regBtn.classList.toggle('gold-on', !isLatAm);
+      regBtn.classList.toggle('cyan-on', isLatAm);
+
+      document.getElementById('sel-engine').value = state.prefs.engine;
+      document.getElementById('sel-speed').value = Number(state.prefs.speed).toFixed(2).replace(/0$/, '');
+
+      const sfxBtn = document.getElementById('btn-sfx');
+      sfxBtn.classList.toggle('on', !!state.prefs.sfx);
+      sfxBtn.textContent = `SFX: ${state.prefs.sfx ? 'ON' : 'OFF'}`;
+
+      const zBtn = document.getElementById('btn-zetsu');
+      zBtn.classList.toggle('crimson-on', !!state.prefs.zetsu);
+      zBtn.textContent = `絕 ZETSU: ${state.prefs.zetsu ? 'ON' : 'OFF'}`;
+      document.body.classList.toggle('zetsu-active', !!state.prefs.zetsu);
+    }
+
+    document.getElementById('btn-test-audio').addEventListener('click', () => {
+      HunterAudioEngine.playSFX('scan');
+      const sample = state.prefs.region === 'latam' ? '¡Hola! ¡Dale, genial!' : '¡Hola! ¡Vale, genial!';
+      try { HunterAudioEngine.speak(sample); } catch (e) {}
+      showToast(`🔊 測試發聲 (${state.prefs.region === 'latam' ? 'es-MX' : 'es-ES'})`);
+    });
+
+    document.getElementById('btn-region').addEventListener('click', () => {
+      state.prefs.region = state.prefs.region === 'latam' ? 'es' : 'latam';
+      HunterAudioEngine.playSFX('godspeed');
+      applyPrefsToUI();
+      saveState();
+      renderSlotLab(false);
+      renderPhrases();
+      if (activeScenario) renderScenarioStep();
+      if (shSet.length) renderShadowCard();
+      showToast(state.prefs.region === 'latam' ? '🌎 已切換至拉美西文 (es-MX)' : '🇪🇸 已切換至西班牙西文 (es-ES)');
+    });
+
+    document.getElementById('sel-engine').addEventListener('change', e => {
+      state.prefs.engine = e.target.value;
+      HunterAudioEngine.playSFX('scan');
+      saveState();
+    });
+
+    document.getElementById('sel-speed').addEventListener('change', e => {
+      state.prefs.speed = parseFloat(e.target.value) || 1.0;
+      HunterAudioEngine.playSFX('scan');
+      saveState();
+    });
+
+    document.getElementById('btn-sfx').addEventListener('click', () => {
+      state.prefs.sfx = !state.prefs.sfx;
+      applyPrefsToUI();
+      saveState();
+      if (state.prefs.sfx) HunterAudioEngine.playSFX('scan');
+    });
+
+    document.getElementById('btn-zetsu').addEventListener('click', () => {
+      state.prefs.zetsu = !state.prefs.zetsu;
+      HunterAudioEngine.playSFX('godspeed');
+      applyPrefsToUI();
+      saveState();
+    });
+
+    function switchTab(tabId) {
+      HunterAudioEngine.playSFX('scan');
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.getElementById('btn-go-drills').addEventListener('click', () => switchTab('drills'));
+    document.getElementById('btn-go-scenarios').addEventListener('click', () => switchTab('scenarios'));
+
+    // =========================================================================
+    // 7. HQ HUNTER LICENSE, 6-AXIS NEN RADAR & BACKUP/RESTORE MODAL
+    // =========================================================================
+    function getHunterRank(xp) {
+      if (xp >= 1000) return { title: '3-STAR HUNTER ★★★', star: '★★★ TRIPLE STAR' };
+      if (xp >= 500) return { title: '2-STAR HUNTER ★★', star: '★★ DOUBLE STAR' };
+      if (xp >= 200) return { title: '1-STAR HUNTER ★', star: '★ SINGLE STAR' };
+      return { title: 'ROOKIE HUNTER', star: '★ LICENSE ACTIVE' };
+    }
+
+    function updateHQ() {
+      document.getElementById('hdr-xp').textContent = `XP: ${state.xp}`;
+      document.getElementById('hdr-streak').textContent = `連擊: ${state.streak}⚡`;
+      const rk = getHunterRank(state.xp);
+      document.getElementById('hq-hunter-rank').textContent = rk.title;
+      document.getElementById('hq-star-badge').textContent = rk.star;
+      document.getElementById('hq-mastered-count').textContent = `${state.masteredPhrases.length} / ${PHRASES.length}`;
+      const clears = Object.values(state.scenarioClears).filter(v => v && v.cleared).length;
+      document.getElementById('hq-clear-count').textContent = `${clears} / ${SCENARIOS.length}`;
+
+      const dims = [
+        { k: 'enhancement', label: '強化系 生存語塊', a: -90 },
+        { k: 'emission', label: '放出系 跟讀語速', a: -30 },
+        { k: 'transmutation', label: '變化系 句型替換', a: 30 },
+        { k: 'conjuration', label: '具現化 發音字母', a: 90 },
+        { k: 'manipulation', label: '操作系 實戰場面', a: 150 },
+        { k: 'specialization', label: '特質系 極限盲聽', a: 210 }
+      ];
+      let sum = 0;
+      const pts = dims.map(d => {
+        const v = state.nen[d.k] || 20;
+        sum += v;
+        const r = (v / 100) * 100;
+        const rad = (d.a * Math.PI) / 180;
+        return `${(160 + r * Math.cos(rad)).toFixed(1)},${(132 + r * Math.sin(rad)).toFixed(1)}`;
+      });
+      document.getElementById('radar-poly').setAttribute('points', pts.join(' '));
+      document.getElementById('hq-nen-avg').textContent = `AURA: ${Math.round(sum / 6)}%`;
+
+      document.getElementById('hq-stat-bars').innerHTML = dims.map(d => `
+        <div class="stat-bar-item">
+          <div class="stat-bar-head"><span>${d.label}</span><span style="color:var(--hunter-gold);">${state.nen[d.k]}%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${state.nen[d.k]}%"></div></div>
+        </div>
+      `).join('');
+
+      document.getElementById('blitz-best').textContent = `最高紀錄: ${state.blitzBest}`;
+      document.getElementById('blind-best').textContent = `最高分: ${state.blindBest}`;
+      document.getElementById('sh-best').textContent = `最高連擊: ${state.shadowMaxCombo}`;
+    }
+
+    // Backup / Restore Modal
+    const bkModal = document.getElementById('backup-modal');
+    const bkCodeEl = document.getElementById('bk-code');
+    const bkMsgEl = document.getElementById('bk-msg');
+
+    function encodeSaveCode(obj) { return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))); }
+    function decodeSaveCode(str) {
+      const t = str.trim();
+      if (!t) throw new Error('備份碼不能為空');
+      if (t.startsWith('{')) return JSON.parse(t);
+      return JSON.parse(decodeURIComponent(escape(atob(t))));
+    }
+
+    document.getElementById('btn-open-backup').addEventListener('click', () => {
+      bkCodeEl.value = encodeSaveCode(state);
+      bkMsgEl.textContent = '';
+      bkModal.classList.add('open');
+    });
+    document.getElementById('bk-close').addEventListener('click', () => bkModal.classList.remove('open'));
+
+    document.getElementById('bk-copy').addEventListener('click', () => {
+      bkCodeEl.value = encodeSaveCode(state);
+      bkCodeEl.select();
+      try {
+        document.execCommand('copy');
+        bkMsgEl.style.color = '#6EE7B7';
+        bkMsgEl.textContent = '✅ Save Code 已複製！';
+      } catch (e) {
+        bkMsgEl.style.color = '#FDBA74';
+        bkMsgEl.textContent = '請手動選取並複製上方文字。';
+      }
+    });
+
+    document.getElementById('bk-download').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `hxh-spanish-agent-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      bkMsgEl.style.color = '#6EE7B7';
+      bkMsgEl.textContent = '✅ 備份 .json 檔案已下載！';
+    });
+
+    function applyRestoredData(parsed) {
+      if (!parsed || typeof parsed !== 'object' || typeof parsed.xp !== 'number') {
+        throw new Error('無效的 Hunter × Español 備份格式');
+      }
+      state = deepMergeState(parsed);
+      saveState();
+      applyPrefsToUI();
+      renderSlotLab(false);
+      renderPhrases();
+      renderScenarioList();
+      bkMsgEl.style.color = '#6EE7B7';
+      bkMsgEl.textContent = '✅ 進度還原成功！';
+      HunterAudioEngine.playSFX('nen');
+    }
+
+    document.getElementById('bk-restore').addEventListener('click', () => {
+      try { applyRestoredData(decodeSaveCode(bkCodeEl.value)); }
+      catch (e) { bkMsgEl.style.color = '#FDA4AF'; bkMsgEl.textContent = '❌ 還原失敗：' + e.message; }
+    });
+
+    document.getElementById('bk-upload').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try { applyRestoredData(JSON.parse(reader.result)); }
+        catch (err) { bkMsgEl.style.color = '#FDA4AF'; bkMsgEl.textContent = '❌ 無效的 JSON 檔案。'; }
+      };
+      reader.readAsText(file);
+    });
+
+    // Reset Modal
+    const rstModal = document.getElementById('reset-modal');
+    document.getElementById('btn-reset-open').addEventListener('click', () => rstModal.classList.add('open'));
+    document.getElementById('rst-cancel').addEventListener('click', () => rstModal.classList.remove('open'));
+    document.getElementById('rst-confirm').addEventListener('click', () => {
+      state = deepMergeState(null);
+      saveState();
+      applyPrefsToUI();
+      renderSlotLab(false);
+      renderPhrases();
+      renderScenarioList();
+      rstModal.classList.remove('open');
+      showToast('🔄 獵人檔案已重置！');
+    });
+
+    // =========================================================================
+    // 8. PHRASE DECK & CIA SLOT-SUBSTITUTION ENGINE
+    // =========================================================================
+    let activeFrameIdx = 0, activeSlotIdx = 0, activeCat = 'all';
+
+    function renderSlotLab(speakNow) {
+      const frame = SLOT_FRAMES[activeFrameIdx];
+      const slot = frame.slots[activeSlotIdx];
+
+      const fWrap = document.getElementById('slot-frames');
+      fWrap.innerHTML = SLOT_FRAMES.map((f, i) => `<button class="ctrl-chip ${i === activeFrameIdx ? 'cyan-on' : ''}" data-fi="${i}">${f.label}</button>`).join('');
+      fWrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        activeFrameIdx = Number(b.dataset.fi);
+        activeSlotIdx = 0;
+        HunterAudioEngine.playSFX('scan');
+        renderSlotLab(true);
+      }));
+
+      const sWrap = document.getElementById('slot-chips');
+      sWrap.innerHTML = frame.slots.map((s, i) => `<button class="ctrl-chip ${i === activeSlotIdx ? 'gold-on' : ''}" data-si="${i}">${(state.prefs.region === 'latam' && s.esLatam) ? s.esLatam : s.es} (${s.zh})</button>`).join('');
+      sWrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        activeSlotIdx = Number(b.dataset.si);
+        HunterAudioEngine.playSFX('scan');
+        renderSlotLab(true);
+      }));
+
+      const fullEs = frame.buildEs(slot);
+      document.getElementById('slot-out-es').textContent = fullEs;
+      document.getElementById('slot-out-phon').textContent = frame.buildPhon(slot);
+      document.getElementById('slot-out-zh').textContent = frame.buildZh(slot);
+
+      if (speakNow) {
+        try { HunterAudioEngine.speak(fullEs); } catch (e) {}
+        addXP(5, 'transmutation', 3);
+      }
+    }
+    document.getElementById('slot-speak-btn').addEventListener('click', () => {
+      const f = SLOT_FRAMES[activeFrameIdx];
+      try { HunterAudioEngine.speak(f.buildEs(f.slots[activeSlotIdx])); } catch (e) {}
+    });
+
+    function renderPhraseCats() {
+      const wrap = document.getElementById('phrase-cats');
+      wrap.innerHTML = CATEGORIES.map(c => `<button class="cat-pill ${activeCat === c.id ? 'active' : ''}" data-cat="${c.id}">${c.label}</button>`).join('');
+      wrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        activeCat = b.dataset.cat;
+        HunterAudioEngine.playSFX('scan');
+        renderPhraseCats();
+        renderPhrases();
+      }));
+    }
+
+    function renderPhrases() {
+      const list = activeCat === 'all' ? PHRASES : PHRASES.filter(p => p.cat === activeCat);
+      document.getElementById('phrases-grid').innerHTML = list.map(p => {
+        const done = state.masteredPhrases.includes(p.id);
+        const esTxt = pickRegion(p, 'es');
+        const phonTxt = pickRegion(p, 'phon');
+        return `
+          <div class="phrase-card ${done ? 'mastered' : ''}">
+            <div>
+              <div class="phrase-es">${esTxt}</div>
+              <div class="phrase-phon phonetic-hint">${phonTxt}</div>
+              <div class="phrase-zh">${p.zh}</div>
+            </div>
+            <div class="micro-tip"><strong>💡 實戰筆記：</strong>${p.tip}</div>
+            <div class="shadow-cue" id="pcue-${p.id}">🎧 準備跟讀...</div>
+            <div class="phrase-actions">
+              <button class="mini-btn play" data-act="play" data-id="${p.id}">🔊 播放</button>
+              <button class="mini-btn slow" data-act="slow" data-id="${p.id}">🐢 0.75x</button>
+              <button class="mini-btn shadow" data-act="shadow" data-id="${p.id}">🔁 3x 跟讀</button>
+              <button class="mini-btn done ${done ? 'active' : ''}" data-act="master" data-id="${p.id}">${done ? '✅ 已掌握' : '⬜ 掌握'}</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    document.getElementById('phrases-grid').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-act]');
+      if (!btn) return;
+      const act = btn.dataset.act;
+      const id = btn.dataset.id;
+      const p = PHRASES.find(x => x.id === id);
+      if (!p) return;
+      const esTxt = pickRegion(p, 'es');
+
+      if (act === 'play') {
+        try { HunterAudioEngine.speak(esTxt); } catch (err) {}
+      } else if (act === 'slow') {
+        try { HunterAudioEngine.speak(esTxt, { rate: 0.75 }); } catch (err) {}
+      } else if (act === 'shadow') {
+        const cue = document.getElementById('pcue-' + p.id);
+        if (!cue) return;
+        cue.classList.add('active');
+        let round = 1;
+        const step = () => {
+          if (round > 3) {
+            cue.textContent = '⚡ 3x 影子跟讀完成！(+15 XP)';
+            HunterAudioEngine.playSFX('nen');
+            addXP(15, 'emission', 5);
+            setTimeout(() => cue.classList.remove('active'), 1600);
+            return;
+          }
+          cue.textContent = `🎧 第 ${round}/3 輪：聽 Listen...`;
+          try {
+            HunterAudioEngine.speak(esTxt, {
+              onEnd: () => {
+                cue.textContent = `🗣️ 第 ${round}/3 輪：大聲跟讀 Shadow!`;
+                setTimeout(() => { round++; step(); }, 1300);
+              }
+            });
+          } catch (err) { cue.classList.remove('active'); }
+        };
+        step();
+      } else if (act === 'master') {
+        if (state.masteredPhrases.includes(id)) {
+          state.masteredPhrases = state.masteredPhrases.filter(x => x !== id);
+        } else {
+          state.masteredPhrases.push(id);
+          HunterAudioEngine.playSFX('nen');
+          addXP(10, 'enhancement', 4);
+        }
+        saveState();
+        renderPhrases();
+      }
+    });
+
+    // =========================================================================
+    // 9. SOUNDS, ALPHABET, RULES & 30s GODSPEED BLITZ
+    // =========================================================================
+    let activeSoundSub = 'alpha';
+    let selectedAlpha = ALPHABET[0];
+
+    document.querySelectorAll('.sound-sub-btn').forEach(b => b.addEventListener('click', () => {
+      activeSoundSub = b.dataset.sub;
+      HunterAudioEngine.playSFX('scan');
+      document.getElementById('blitz-panel').classList.add('hidden');
+      document.querySelectorAll('.sound-sub-btn').forEach(x => x.classList.toggle('gold-on', x === b));
+      document.getElementById('sub-alpha').classList.toggle('hidden', activeSoundSub !== 'alpha');
+      document.getElementById('sub-rules').classList.toggle('hidden', activeSoundSub !== 'rules');
+    }));
+
+    function renderAlphabet() {
+      const grid = document.getElementById('alpha-grid');
+      grid.innerHTML = ALPHABET.map((a, idx) => `
+        <div class="alpha-tile ${a.dg ? 'digraph' : ''}" data-ai="${idx}">
+          <div class="alpha-char">${a.c}</div>
+          <div class="alpha-name">${a.n}</div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.alpha-tile').forEach(tile => {
+        tile.addEventListener('click', () => {
+          const item = ALPHABET[Number(tile.dataset.ai)];
+          selectedAlpha = item;
+          document.getElementById('ad-char').textContent = item.c;
+          document.getElementById('ad-name').textContent = item.n;
+          document.getElementById('ad-word').textContent = `✈️ 旅遊實戰字：${item.w} (${item.zh})`;
+          try { HunterAudioEngine.speak(item.w, { rate: 0.95 }); } catch (e) {}
+          addXP(2, 'conjuration', 1);
+        });
+      });
+    }
+    document.getElementById('ad-play-letter').addEventListener('click', () => {
+      try { HunterAudioEngine.speak(selectedAlpha.c, { rate: 0.9 }); } catch (e) {}
+    });
+    document.getElementById('ad-play-word').addEventListener('click', () => {
+      try { HunterAudioEngine.speak(selectedAlpha.w, { rate: 0.95 }); } catch (e) {}
+    });
+
+    function renderPronRules() {
+      document.getElementById('rules-grid').innerHTML = PRON_RULES.map((r, ri) => `
+        <div class="rule-card">
+          <strong style="color:var(--hunter-gold); font-size:0.95rem;">${r.title}</strong>
+          <div style="font-size:0.82rem; color:#CBD5E1; line-height:1.4;">${r.desc}</div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
+            ${r.examples.map(ex => `<button class="mini-btn play" data-ex="${ex.split(' ')[0]}">🔊 ${ex}</button>`).join('')}
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('rules-grid').querySelectorAll('button[data-ex]').forEach(b => {
+        b.addEventListener('click', () => {
+          try { HunterAudioEngine.speak(b.dataset.ex, { rate: 0.92 }); } catch (e) {}
+        });
+      });
+    }
+
+    // 30-Second Godspeed Sound Blitz
+    let blitzTimerInt = null, blitzTime = 30, blitzScore = 0, blitzCombo = 0, blitzCur = null;
+    document.getElementById('btn-open-blitz').addEventListener('click', () => {
+      HunterAudioEngine.playSFX('godspeed');
+      document.getElementById('sub-alpha').classList.add('hidden');
+      document.getElementById('sub-rules').classList.add('hidden');
+      document.getElementById('blitz-panel').classList.remove('hidden');
+    });
+    document.getElementById('btn-close-blitz').addEventListener('click', () => {
+      clearInterval(blitzTimerInt);
+      document.getElementById('blitz-panel').classList.add('hidden');
+      document.getElementById('sub-' + activeSoundSub).classList.remove('hidden');
+    });
+
+    function nextBlitzQ() {
+      blitzCur = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+      const opts = [blitzCur];
+      while (opts.length < 4) {
+        const pick = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+        if (!opts.includes(pick)) opts.push(pick);
+      }
+      opts.sort(() => Math.random() - 0.5);
+
+      // Render DOM FIRST before audio
+      const wrap = document.getElementById('blitz-choices');
+      wrap.innerHTML = opts.map((o, idx) => `<button class="hxh-btn btn-white" style="padding:12px; font-size:0.95rem;" data-bi="${idx}">${o.w} (${o.zh})</button>`).join('');
+      wrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        const chosen = opts[Number(b.dataset.bi)];
+        if (chosen.w === blitzCur.w) {
+          blitzScore++; blitzCombo++;
+          HunterAudioEngine.playSFX('godspeed');
+          document.getElementById('blitz-score').textContent = blitzScore;
+          document.getElementById('blitz-combo').textContent = `GODSPEED x${blitzCombo}`;
+          nextBlitzQ();
+        } else {
+          blitzCombo = 0;
+          HunterAudioEngine.playSFX('wrong');
+          document.getElementById('blitz-combo').textContent = 'GODSPEED x0';
+          b.style.background = '#FEE2E2';
+        }
+      }));
+
+      try { HunterAudioEngine.speak(blitzCur.w, { rate: 1.0 }); } catch (e) {}
+    }
+
+    function startBlitz() {
+      clearInterval(blitzTimerInt);
+      blitzTime = 30; blitzScore = 0; blitzCombo = 0;
+      document.getElementById('blitz-timer').textContent = blitzTime;
+      document.getElementById('blitz-score').textContent = 0;
+      document.getElementById('blitz-combo').textContent = 'GODSPEED x0';
+      document.getElementById('blitz-result').classList.add('hidden');
+      const arena = document.getElementById('blitz-arena');
+      arena.classList.remove('hidden');
+      nextBlitzQ();
+      arena.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      blitzTimerInt = setInterval(() => {
+        blitzTime--;
+        document.getElementById('blitz-timer').textContent = blitzTime;
+        if (blitzTime <= 5 && blitzTime > 0) HunterAudioEngine.playSFX('tick');
+        if (blitzTime <= 0) {
+          clearInterval(blitzTimerInt);
+          HunterAudioEngine.playSFX('nen');
+          if (blitzScore > state.blitzBest) state.blitzBest = blitzScore;
+          document.getElementById('blitz-arena').classList.add('hidden');
+          document.getElementById('blitz-result').classList.remove('hidden');
+          document.getElementById('blitz-res-txt').textContent = `30秒神速聽音答對 ${blitzScore} 題！最高紀錄：${state.blitzBest} 題 (+${blitzScore * 5} XP)`;
+          addXP(blitzScore * 5, 'conjuration', Math.min(20, blitzScore * 2));
+        }
+      }, 1000);
+    }
+
+    document.getElementById('blitz-replay-btn').addEventListener('click', () => {
+      if (blitzCur) try { HunterAudioEngine.speak(blitzCur.w, { rate: 1.0 }); } catch (e) {}
+    });
+    document.getElementById('blitz-start-btn').addEventListener('click', startBlitz);
+    document.getElementById('blitz-retry-btn').addEventListener('click', startBlitz);
+
+    // =========================================================================
+    // 10. 5 HUNTER EXAM SCENARIOS + 8-SECOND HIGH-PRESSURE MODE
+    // =========================================================================
+    let stressMode = false, activeScenario = null, scStepIdx = 0, scTimerInt = null, scLastTick = 8;
+
+    document.getElementById('btn-stress-mode').addEventListener('click', function () {
+      stressMode = !stressMode;
+      this.classList.toggle('crimson-on', stressMode);
+      this.textContent = `🔥 獵人試驗高壓模式 (8秒倒數＋絕 Zetsu 隱藏提示): ${stressMode ? 'ON' : 'OFF'}`;
+      HunterAudioEngine.playSFX('godspeed');
+    });
+
+    function renderScenarioList() {
+      const wrap = document.getElementById('scenario-list');
+      wrap.innerHTML = SCENARIOS.map(sc => {
+        const rec = state.scenarioClears[sc.id];
+        const badge = rec && rec.cleared
+          ? `<span style="background:var(--hunter-emerald-bright); color:#FFF; padding:2px 7px; border-radius:6px; font-size:0.7rem; font-weight:700; margin-left:6px;">✅ 已通關${rec.stress ? ' 🔥高壓' : ''}</span>`
+          : '';
+        return `
+          <div class="hxh-panel" style="padding:15px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+            <div>
+              <div>
+                <span style="background:#070A0D; color:var(--godspeed-cyan); border:1px solid rgba(0,229,255,0.4); padding:2px 8px; border-radius:6px; font-size:0.72rem; font-weight:700;">${sc.loc}</span>
+                ${badge}
+              </div>
+              <h3 style="margin:8px 0 4px; font-size:1.02rem; color:var(--hunter-gold);">${sc.title}</h3>
+              <p style="margin:0; font-size:0.8rem; color:#CBD5E1; line-height:1.45;">${sc.desc}</p>
+            </div>
+            <button class="hxh-btn btn-emerald" data-scid="${sc.id}">進入實戰 ➔</button>
+          </div>`;
+      }).join('');
+
+      wrap.querySelectorAll('button[data-scid]').forEach(b => b.addEventListener('click', () => {
+        activeScenario = SCENARIOS.find(x => x.id === b.dataset.scid);
+        scStepIdx = 0;
+        HunterAudioEngine.playSFX('godspeed');
+        document.getElementById('scenario-list').classList.add('hidden');
+        const stage = document.getElementById('scenario-stage');
+        stage.classList.remove('hidden');
+        renderScenarioStep();
+        stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }));
+    }
+
+    document.getElementById('sc-back-btn').addEventListener('click', () => {
+      clearInterval(scTimerInt);
+      activeScenario = null;
+      document.getElementById('scenario-stage').classList.add('hidden');
+      document.getElementById('scenario-list').classList.remove('hidden');
+    });
+
+    function renderScenarioStep() {
+      clearInterval(scTimerInt);
+      const step = activeScenario.steps[scStepIdx];
+      const npcEs = pickRegion(step, 'es');
+      const npcPhon = pickRegion(step, 'phon');
+
+      // Render DOM FIRST before audio
+      document.getElementById('sc-title').textContent = `${activeScenario.title} (${scStepIdx + 1}/${activeScenario.steps.length})`;
+      document.getElementById('sc-npc-role').textContent = step.role;
+      document.getElementById('sc-npc-es').textContent = npcEs;
+      document.getElementById('sc-npc-phon').textContent = stressMode ? '' : npcPhon;
+      const zhEl = document.getElementById('sc-npc-zh');
+      zhEl.textContent = step.zh;
+      zhEl.classList.add('hidden');
+      document.getElementById('sc-peek-btn').classList.toggle('hidden', stressMode);
+      document.getElementById('sc-feedback').classList.add('hidden');
+
+      const shuffled = [...step.choices].sort(() => Math.random() - 0.5);
+      const cWrap = document.getElementById('sc-choices');
+      cWrap.innerHTML = shuffled.map((c, idx) => `
+        <div class="choice-row">
+          <button class="choice-btn" data-ci="${idx}">
+            <div style="font-size:1.05rem; font-weight:700;">${pickRegion(c, 'es')}</div>
+            ${stressMode ? '' : `<div class="phonetic-hint" style="font-size:0.78rem; color:var(--hunter-crimson); font-family:monospace; font-weight:700;">${pickRegion(c, 'phon')}</div>`}
+          </button>
+          ${stressMode ? '' : `<button class="mini-btn play" style="padding:0 12px;" data-prev="${idx}" title="預聽發音">🔊</button>`}
+        </div>
+      `).join('');
+
+      cWrap.querySelectorAll('button[data-prev]').forEach(b => b.addEventListener('click', e => {
+        e.stopPropagation();
+        try { HunterAudioEngine.speak(pickRegion(shuffled[Number(b.dataset.prev)], 'es')); } catch (err) {}
+      }));
+
+      cWrap.querySelectorAll('.choice-btn').forEach(b => b.addEventListener('click', () => {
+        clearInterval(scTimerInt);
+        const chosen = shuffled[Number(b.dataset.ci)];
+        cWrap.querySelectorAll('.choice-btn').forEach(x => x.disabled = true);
+        b.classList.add(chosen.ok ? 'correct' : 'wrong');
+        HunterAudioEngine.playSFX(chosen.ok ? 'nen' : 'wrong');
+        showScenarioFeedback(chosen.ok, chosen.fb);
+        try { setTimeout(() => HunterAudioEngine.speak(pickRegion(chosen, 'es')), 150); } catch (err) {}
+      }));
+
+      // Speak NPC line AFTER DOM is painted
+      try { HunterAudioEngine.speak(npcEs, { rate: stressMode ? 1.15 : state.prefs.speed }); } catch (e) {}
+
+      const sBar = document.getElementById('sc-stress-bar');
+      if (stressMode) {
+        sBar.classList.remove('hidden');
+        let t = 8.0; scLastTick = 8;
+        document.getElementById('sc-timer-num').textContent = '8.0s';
+        document.getElementById('sc-timer-fill').style.width = '100%';
+        scTimerInt = setInterval(() => {
+          t = Math.max(0, t - 0.1);
+          document.getElementById('sc-timer-num').textContent = t.toFixed(1) + 's';
+          document.getElementById('sc-timer-fill').style.width = ((t / 8.0) * 100) + '%';
+          if (Math.ceil(t) < scLastTick && t > 0) {
+            scLastTick = Math.ceil(t);
+            HunterAudioEngine.playSFX('tick');
+          }
+          if (t <= 0) {
+            clearInterval(scTimerInt);
+            HunterAudioEngine.playSFX('wrong');
+            cWrap.querySelectorAll('.choice-btn').forEach(x => x.disabled = true);
+            showScenarioFeedback(false, '⏱️ 時間到！獵人試驗高壓下要果斷反應！');
+          }
+        }, 100);
+      } else {
+        sBar.classList.add('hidden');
+      }
+    }
+
+    function showScenarioFeedback(ok, text) {
+      const fb = document.getElementById('sc-feedback');
+      fb.classList.remove('hidden');
+      document.getElementById('sc-fb-title').innerHTML = ok
+        ? '<span style="color:#6EE7B7;">⚡ 完美回應！ (+25 XP)</span>'
+        : '<span style="color:#FDA4AF;">❌ 中咗陷阱！記住當地自然講法。</span>';
+      document.getElementById('sc-fb-desc').textContent = text;
+      if (ok) addXP(25, 'manipulation', 8);
+      else { state.streak = 0; saveState(); }
+      document.getElementById('sc-next-btn').textContent = scStepIdx < activeScenario.steps.length - 1 ? '下一輪對話 ➔' : '完成任務・返回列表 ➔';
+    }
+
+    document.getElementById('sc-next-btn').addEventListener('click', () => {
+      if (scStepIdx < activeScenario.steps.length - 1) {
+        scStepIdx++;
+        renderScenarioStep();
+      } else {
+        const prev = state.scenarioClears[activeScenario.id] || {};
+        state.scenarioClears[activeScenario.id] = { cleared: true, stress: prev.stress || stressMode };
+        saveState();
+        HunterAudioEngine.playSFX('nen');
+        renderScenarioList();
+        showToast('🏆 場面通關！紀錄已保存！');
+        activeScenario = null;
+        document.getElementById('scenario-stage').classList.add('hidden');
+        document.getElementById('scenario-list').classList.remove('hidden');
+      }
+    });
+    document.getElementById('sc-replay-npc').addEventListener('click', () => {
+      if (activeScenario) try { HunterAudioEngine.speak(pickRegion(activeScenario.steps[scStepIdx], 'es')); } catch (e) {}
+    });
+    document.getElementById('sc-peek-btn').addEventListener('click', () => {
+      document.getElementById('sc-npc-zh').classList.toggle('hidden');
+    });
+
+    // =========================================================================
+    // 11. NEN TRAINING DRILLS (EN BLIND LISTENING & 3-SPEED SHADOWING)
+    // =========================================================================
+    document.querySelectorAll('.drill-sub-btn').forEach(b => b.addEventListener('click', () => {
+      HunterAudioEngine.playSFX('scan');
+      document.querySelectorAll('.drill-sub-btn').forEach(x => x.classList.toggle('cyan-on', x === b));
+      const isBlind = b.dataset.dmode === 'blind';
+      document.getElementById('drill-blind').classList.toggle('hidden', !isBlind);
+      document.getElementById('drill-shadow').classList.toggle('hidden', isBlind);
+    }));
+
+    // Drill 1: En Blind Listening
+    let blBoost = false, blRound = 0, blCombo = 1, blScore = 0, blCur = null, blTimerInt = null, blTime = 10;
+
+    document.getElementById('blind-boost-btn').addEventListener('click', function () {
+      blBoost = !blBoost;
+      this.classList.toggle('cyan-on', blBoost);
+      this.textContent = `⚡ 1.2x 加速: ${blBoost ? 'ON' : 'OFF'}`;
+      HunterAudioEngine.playSFX('godspeed');
+    });
+
+    document.getElementById('blind-start-btn').addEventListener('click', () => {
+      blRound = 0; blCombo = 1; blScore = 0;
+      const arena = document.getElementById('blind-arena');
+      arena.classList.remove('hidden');
+      nextBlindQ();
+      arena.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    function nextBlindQ() {
+      clearInterval(blTimerInt);
+      if (blRound >= 5) {
+        document.getElementById('blind-arena').classList.add('hidden');
+        HunterAudioEngine.playSFX('nen');
+        if (blScore > state.blindBest) state.blindBest = blScore;
+        saveState();
+        showToast(`🏆 円 (En) 盲聽完成！得分 ${blScore}`);
+        return;
+      }
+      blRound++; blTime = 10;
+      blCur = PHRASES[Math.floor(Math.random() * PHRASES.length)];
+      const opts = [blCur];
+      while (opts.length < 4) {
+        const c = PHRASES[Math.floor(Math.random() * PHRASES.length)];
+        if (!opts.includes(c)) opts.push(c);
+      }
+      opts.sort(() => Math.random() - 0.5);
+
+      // Render DOM FIRST
+      document.getElementById('blind-prog').textContent = `${blRound} / 5`;
+      document.getElementById('blind-combo').textContent = `x${blCombo}`;
+      document.getElementById('blind-timer').textContent = blTime;
+      document.getElementById('blind-redacted').classList.remove('hidden');
+      document.getElementById('blind-reveal').classList.add('hidden');
+      document.getElementById('blind-rev-es').textContent = pickRegion(blCur, 'es');
+      document.getElementById('blind-rev-phon').textContent = pickRegion(blCur, 'phon');
+
+      const wrap = document.getElementById('blind-choices');
+      wrap.innerHTML = opts.map(o => `<button class="hxh-btn btn-white" style="padding:12px;" data-bid="${o.id}">${o.zh}</button>`).join('');
+      wrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        clearInterval(blTimerInt);
+        const ok = b.dataset.bid === blCur.id;
+        b.style.background = ok ? '#D1FAE5' : '#FEE2E2';
+        revealBlind(ok);
+      }));
+
+      // Trigger audio AFTER DOM
+      try { HunterAudioEngine.speak(pickRegion(blCur, 'es'), { rate: blBoost ? 1.2 : state.prefs.speed }); } catch (e) {}
+
+      blTimerInt = setInterval(() => {
+        blTime--;
+        document.getElementById('blind-timer').textContent = blTime;
+        if (blTime <= 3 && blTime > 0) HunterAudioEngine.playSFX('tick');
+        if (blTime <= 0) { clearInterval(blTimerInt); revealBlind(false); }
+      }, 1000);
+    }
+
+    function revealBlind(ok) {
+      document.querySelectorAll('#blind-choices button').forEach(b => b.disabled = true);
+      document.getElementById('blind-redacted').classList.add('hidden');
+      document.getElementById('blind-reveal').classList.remove('hidden');
+      HunterAudioEngine.playSFX(ok ? 'nen' : 'wrong');
+      if (ok) {
+        const pts = 15 * blCombo;
+        blScore += pts;
+        addXP(pts, 'specialization', 6);
+        blCombo++;
+      } else { blCombo = 1; }
+      setTimeout(nextBlindQ, 1700);
+    }
+    document.getElementById('blind-replay-btn').addEventListener('click', () => {
+      if (blCur) try { HunterAudioEngine.speak(pickRegion(blCur, 'es'), { rate: blBoost ? 1.2 : state.prefs.speed }); } catch (e) {}
+    });
+
+    // Drill 2: 3-Speed Progressive Shadowing (Ten -> Ren -> Godspeed)
+    let shSet = [], shIdx = 0;
+    function newShadowSet() {
+      shSet = [...PHRASES].sort(() => Math.random() - 0.5).slice(0, 5);
+      shIdx = 0;
+      renderShadowCard();
+    }
+    function renderShadowCard() {
+      const item = shSet[shIdx];
+      if (!item) return;
+      document.getElementById('sh-prog').textContent = `句數: ${shIdx + 1} / 5`;
+      document.getElementById('sh-speed-tag').textContent = '0.75x Ten → 1.0x Ren → 1.2x Godspeed';
+      document.getElementById('sh-cadence').textContent = '點擊下方啟動三速跟讀';
+      document.getElementById('sh-es').textContent = pickRegion(item, 'es');
+      document.getElementById('sh-phon').textContent = pickRegion(item, 'phon');
+      document.getElementById('sh-zh').textContent = item.zh;
+    }
+    document.getElementById('sh-new-set').addEventListener('click', () => { HunterAudioEngine.playSFX('scan'); newShadowSet(); });
+    document.getElementById('sh-run-btn').addEventListener('click', () => {
+      const item = shSet[shIdx];
+      if (!item) return;
+      const speeds = [
+        { r: 0.75, label: '0.75x 纏 (Ten)' },
+        { r: 1.0, label: '1.0x 練 (Ren)' },
+        { r: 1.2, label: '1.2x 神速 (Godspeed)' }
+      ];
+      let idx = 0;
+      const nextSpd = () => {
+        if (idx >= speeds.length) {
+          document.getElementById('sh-cadence').textContent = '⚡ 三速跟讀完成！點擊「完成跟讀」領取 XP！';
+          HunterAudioEngine.playSFX('nen');
+          return;
+        }
+        const sp = speeds[idx++];
+        document.getElementById('sh-speed-tag').textContent = sp.label;
+        document.getElementById('sh-cadence').textContent = `🎧 聽 (${sp.label})...`;
+        try {
+          HunterAudioEngine.speak(pickRegion(item, 'es'), {
+            rate: sp.r,
+            onEnd: () => {
+              document.getElementById('sh-cadence').textContent = '🗣️ 大聲跟讀 Shadow NOW!';
+              setTimeout(nextSpd, 1300);
+            }
+          });
+        } catch (e) { nextSpd(); }
+      };
+      nextSpd();
+    });
+    document.getElementById('sh-done-btn').addEventListener('click', () => {
+      HunterAudioEngine.playSFX('godspeed');
+      const nextCombo = state.streak + 1;
+      if (nextCombo > state.shadowMaxCombo) state.shadowMaxCombo = nextCombo;
+      addXP(20, 'emission', 6);
+      if (shIdx < 4) {
+        shIdx++;
+        renderShadowCard();
+        showToast('⚡ 跟讀完成！(+20 XP)');
+      } else {
+        HunterAudioEngine.playSFX('nen');
+        showToast('🏆 5 句神速三速跟讀全部擊破！');
+        newShadowSet();
+      }
+    });
+
+    // =========================================================================
+    // 12. INITIALIZE APP
+    // =========================================================================
+    applyPrefsToUI();
+    updateHQ();
+    renderSlotLab(false);
+    renderPhraseCats();
+    renderPhrases();
+    renderAlphabet();
+    renderPronRules();
+    renderScenarioList();
+    newShadowSet();
+  });
+  </script>
+  <script>
+    if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW registration failed', err));
+      });
+    }
+  </script>
+</body>
+</html>
