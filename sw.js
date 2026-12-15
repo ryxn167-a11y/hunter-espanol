@@ -1,6 +1,6 @@
 // Hunter Español service worker
 // Bump CACHE_VERSION on every release so old caches are cleared cleanly.
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const APP_CACHE = `hunter-es-app-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `hunter-es-runtime-${CACHE_VERSION}`;
 
